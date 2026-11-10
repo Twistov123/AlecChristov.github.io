@@ -340,6 +340,7 @@
                     <ul>
                         <li><a href="#smps">Switching Mode Power Supplies</a></li>
                         <li><a href="#elec-conversion">Electrical Conversion</a></li>
+                        <li><a href="#power-converters">Power Converters</a></li>
                         <li><a href="#electrical-plant">Electrical Plant</a></li>
                     </ul>
                 </div>
@@ -351,6 +352,8 @@
                         <li><a href="#signals">Signals &amp; Systems</a></li>
                         <li><a href="#simulation">Circuit Simulation</a></li>
                         <li><a href="#com-eng">Communication Engineering</a></li>
+                        <li><a href="#dsp-comms">DSP for Communications</a></li>
+                        <li><a href="#sensors-measurement">Sensors &amp; Measurement</a></li>
                     </ul>
                 </div>
                 <div class="toc-category">
@@ -364,6 +367,7 @@
                     <ul>
                         <li><a href="#eng-design-2">PCB Design &amp; Simulation</a></li>
                         <li><a href="#eng-design-3">Hybrid Power System Design</a></li>
+                        <li><a href="#capstone">Capstone: Solar-PV Inverter</a></li>
                     </ul>
                 </div>
                 <div class="toc-category">
@@ -532,6 +536,90 @@
                             <figure class="gallery-figure">
                                 <img src="Photos/Coursework/elec-conversion/lab4-3ph-thd.png" alt="PSIM FFT harmonic analysis of three-phase full-wave thyristor rectifier at 30 degree firing angle">
                                 <figcaption>Lab 4 — FFT harmonic analysis of three-phase full-wave rectifier. THD quantified across multiple firing angles.</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Power Converters -->
+        <div class="course-card" id="power-converters">
+            <div class="course-card-header">
+                <div>
+                    <h3>Power Converters</h3>
+                    <div class="course-meta">
+                        <span class="course-tag">Year 6 &mdash; Sem 2</span>
+                        <span class="course-tag">EEET2224</span>
+                        <span class="course-tag">Power Electronics &bull; Inverter Control</span>
+                        <span class="course-tag">PSIM &bull; Hardware Lab</span>
+                    </div>
+                </div>
+            </div>
+            <div class="course-body">
+                <p class="course-overview">An advanced study of DC-AC voltage-source inverters and their closed-loop control. Building on earlier DC-DC and rectifier courses, this course focused on PWM modulation theory for single-phase H-bridge and three-phase inverters, harmonic prediction using double Fourier analysis, and the design of PI and proportional-resonant (PR) current regulators. Work progressed from PSIM simulation of modulators and current controllers to hardware testing of a 100&ndash;150 V DC-link inverter rig, with every result compared quantitatively against theory.</p>
+
+                <div class="course-columns">
+                    <div class="course-text">
+                        <h4>Topics Covered</h4>
+                        <ul>
+                            <li>Two- and three-level PWM for single-phase H-bridges</li>
+                            <li>Three-phase VSI: six-step, sinusoidal PWM, third-harmonic injection</li>
+                            <li>Centred space vector modulation and discontinuous PWM (DPWM30/60/120)</li>
+                            <li>Natural vs asymmetric/symmetric regular sampling</li>
+                            <li>Double Fourier analysis: carrier and sideband harmonic groups, Bessel terms</li>
+                            <li>Linear modulation limit, pulse dropping and overmodulation</li>
+                            <li>PI, PI + back-EMF feedforward and PR current regulation</li>
+                            <li>Controller gain design from PWM delay, crossover frequency and phase margin</li>
+                            <li>Hysteresis current control and device conduction-loss estimation</li>
+                        </ul>
+
+                        <h4>Lab Breakdown</h4>
+                        <div class="lab-list">
+                            <div class="lab-item">
+                                <strong>Lab 1 &mdash; Converter Loss Simulation</strong>
+                                <span>Modelled a diode-rectifier front end feeding a single-phase IGBT H-bridge in PSIM. Compared phase-shifted square-wave and sine&ndash;triangle PWM, integrating device currents in steady state to estimate conduction losses and efficiency across R and R-L loads.</span>
+                            </div>
+                            <div class="lab-item">
+                                <strong>Lab 2 &mdash; Three-Phase VSI Modulation</strong>
+                                <span>Simulated a 600 V DC-link, two-level three-phase VSI with a 6 &Omega; / 10 mH load under six-step, naturally sampled SPWM (2 kHz carrier) and third-harmonic injection. Swept modulation depth to find pulse dropping at M = 1.01 (SPWM) and M = 1.16 (THI), bracketing the theoretical 1.0 and 1.1547 limits, and confirmed the 15.47% gain in DC-link utilisation. FFT sidebands matched double-Fourier predictions.</span>
+                            </div>
+                            <div class="lab-item">
+                                <strong>Lab 3 &mdash; Hardware PWM Testing</strong>
+                                <span>Tested an H-bridge and three-phase VSI on a 100 V DC-link rig with a 16 mH RL load, capturing voltage, current and FFT traces on a Keysight oscilloscope. Three-level modulation shifted switching harmonics toward 2f<sub>s</sub> and cut the current excursion at M = 0.50 from 4.30 A to 3.60 A (16.3%). Demonstrated SPWM overmodulation at M = 1.15 and compared THI and DPWM30/60/120 rail-clamping behaviour.</span>
+                            </div>
+                            <div class="lab-item">
+                                <strong>Lab 4 &mdash; Current Regulator Design (PSIM)</strong>
+                                <span>Built a grid-connected H-bridge and a three-phase VSI (300 V DC link, 4 kHz carrier, 15 mH / 2 &Omega;) with a custom asymmetric regular-sampled centred space vector modulator. Designed and tuned PI, PI with back-EMF feedforward and PR regulators, regulating two phases and deriving the third command (m<sub>c</sub> = &minus;m<sub>a</sub> &minus; m<sub>b</sub>), and tested them with and without back-EMF.</span>
+                            </div>
+                            <div class="lab-item">
+                                <strong>Lab 5 &mdash; Experimental Current Regulation</strong>
+                                <span>Implemented PI and PR current control on hardware (150 V DC link, 4 kHz PWM, 16 mH). Calculated gains for 45&deg; and 70&deg; phase-margin designs and analysed 400-sample captures for DC steps and 50 Hz AC tracking. PI left a 3.5&ndash;4.4% amplitude shortfall and about 5.5&ndash;5.9&deg; lag at 50 Hz, while PR reduced the tracking error to within 0.1% and near-zero phase lag in both single- and three-phase tests.</span>
+                            </div>
+                        </div>
+
+                        <h4>Tools Used</h4>
+                        <div class="tool-tags">
+                            <span class="tool-tag">PSIM / SIMVIEW</span>
+                            <span class="tool-tag">Keysight Oscilloscope</span>
+                            <span class="tool-tag">FFT / Harmonic Analysis</span>
+                            <span class="tool-tag">Microsoft Excel</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="course-gallery">
+                            <figure class="gallery-figure">
+                                <img src="Photos/Coursework/power-converters/lab3-3ph-spwm-scope.jpg" alt="Keysight oscilloscope capture of a three-phase inverter under asymmetric sinusoidal PWM at unity modulation depth, showing switched voltages, a sinusoidal phase current and the FFT of the switched voltage">
+                                <figcaption>Lab 3 &mdash; Hardware capture of the three-phase VSI under asymmetric regular-sampled SPWM at M = 1.00. Switched voltages (yellow, green), RL load current (blue) and the FFT of the switched voltage (purple).</figcaption>
+                            </figure>
+                            <figure class="gallery-figure">
+                                <img src="Photos/Coursework/power-converters/lab4-3ph-svm-current-reg.png" alt="PSIM SIMVIEW plot of a current-regulated three-phase inverter showing three phase currents, centred space vector modulation commands and switched output voltages">
+                                <figcaption>Lab 4 &mdash; PSIM three-phase current regulator with 150 V back-EMF. Top: phase currents. Middle: centred space vector modulation commands. Bottom: switched phase and line voltages.</figcaption>
+                            </figure>
+                            <figure class="gallery-figure">
+                                <img src="Photos/Coursework/power-converters/lab5-1ph-pr-tracking.png" alt="Measured and reference current plot for a single-phase proportional-resonant current controller at 50 Hz, showing a reference step and close sinusoidal tracking">
+                                <figcaption>Lab 5 &mdash; Measured hardware current (blue) vs reference (orange) for the single-phase PR regulator. After the step transient, the 50 Hz current tracks the reference with near-zero amplitude and phase error.</figcaption>
                             </figure>
                         </div>
                     </div>
@@ -891,6 +979,200 @@
         </div>
 
 
+        <!-- DSP for Communications -->
+        <div class="course-card" id="dsp-comms">
+            <div class="course-card-header">
+                <div>
+                    <h3>DSP for Communications</h3>
+                    <div class="course-meta">
+                        <span class="course-tag">Year 6 &mdash; Sem 2</span>
+                        <span class="course-tag">EEET1416</span>
+                        <span class="course-tag">Digital Signal Processing</span>
+                        <span class="course-tag">MATLAB</span>
+                    </div>
+                </div>
+            </div>
+            <div class="course-body">
+                <p class="course-overview">Digital signal processing applied to communication systems, from sampling and spectral analysis through digital filter design, modulation and pulse shaping to random signals and statistical detection. Work was implemented in MATLAB and Simulink across weekly labs, two lab assessments and a group research project that reproduced and extended results from an IEEE paper on cooperative spectrum sensing.</p>
+
+                <div class="course-columns">
+                    <div class="course-text">
+                        <h4>Topics Covered</h4>
+                        <ul>
+                            <li>Sampling, aliasing, quantisation and discrete-time signal representation</li>
+                            <li>DFT/FFT analysis: bin spacing, centred spectra, spectral leakage and windowing</li>
+                            <li>FIR and IIR filter design: windowed FIR, Butterworth, notch filters, poles and zeros</li>
+                            <li>Baseband and bandpass signals: AM, BPSK, QPSK, 16-QAM and I/Q representation</li>
+                            <li>Raised-cosine and root-raised-cosine pulse shaping</li>
+                            <li>Random processes: PDF/CDF, autocorrelation, stationarity, periodogram and Welch PSD</li>
+                            <li>Detection theory: ML/MAP decision rules, ROC curves and averaging of multiple observations</li>
+                            <li>Receiver synchronisation stages for QPSK on an SDR (AGC, matched filtering, carrier and timing recovery)</li>
+                        </ul>
+
+                        <h4>Lab Breakdown</h4>
+                        <div class="lab-list">
+                            <div class="lab-item">
+                                <strong>Lab 2 &mdash; Amplitude Modulation, BPSK and QPSK</strong>
+                                <span>Generated AM waveforms (100 Hz message, 1 kHz carrier, 20 kHz sampling) at modulation indices of 0.2, 0.7, 1.0 and 1.2 to show the transition to overmodulation and envelope reversal. Built BPSK and QPSK passband waveforms from an input bitstream, including a noisy BPSK case.</span>
+                            </div>
+                            <div class="lab-item">
+                                <strong>Lab 3 &mdash; DFT, FFT and Spectra</strong>
+                                <span>Benchmarked a direct matrix DFT against the FFT for N = 32 to 1024. Investigated aliasing, two-sided centred spectra, the spectrum of an AM signal, spectral leakage with a Hann window, and removed 50 Hz interference by masking FFT bins and reconstructing with the IFFT. Supporting models built in Simulink.</span>
+                            </div>
+                            <div class="lab-item">
+                                <strong>Lab 4 &mdash; Digital Filters</strong>
+                                <span>Identified low-pass, high-pass, band-pass and band-stop FIR filters from their responses, compared an FIR design against an IIR Butterworth filter (including pole-zero diagrams), compared rectangular, Hann, Hamming and Blackman windows for FIR design, and implemented raised-cosine and root-raised-cosine pulse shaping.</span>
+                            </div>
+                            <div class="lab-item">
+                                <strong>Lab 5 &mdash; Statistical Analysis of Random Signals</strong>
+                                <span>Estimated PDFs and CDFs from Gaussian samples, computed mean, variance and power, compared independent and correlated noise using lagged scatter plots and autocorrelation, tested stationarity across segments, and estimated PSD by periodogram and Welch averaging, including predicting filtered-noise power from |H(f)|&sup2;.</span>
+                            </div>
+                        </div>
+
+                        <h4>Assignment Work</h4>
+                        <div class="lab-list">
+                            <div class="lab-item">
+                                <strong>Lab Assessment 1 &mdash; End-to-End 16-QAM Communications Chain</strong>
+                                <span>Converted an ASCII text message to a bitstream, mapped it onto 16-QAM symbols and plotted the I/Q constellation, then generated a sampled passband waveform (4 kHz sampling, 500 Hz carrier). Passed the signal through an AWGN channel at 10 dB SNR, analysed the spectrum with the FFT, applied a 40th-order FIR low-pass filter (900 Hz cutoff), then injected 50 Hz interference and suppressed it with an FIR notch filter.</span>
+                            </div>
+                            <div class="lab-item">
+                                <strong>Lab Assessment 2 &mdash; Noise Calibration and Signal Detection</strong>
+                                <span>Characterised noise from a calibration record (statistics, normalised autocorrelation, PSD), then applied a maximum-likelihood threshold detector to 20,000 labelled radar-style trials. Counted detections, misses and false alarms, swept the threshold to build empirical and theoretical ROC curves, and assessed how averaging multiple observations per trial improves detection, comparing measured and predicted spread of the sample mean.</span>
+                            </div>
+                            <div class="lab-item">
+                                <strong>Group Project &mdash; Cooperative Spectrum Sensing for Cognitive Radio</strong>
+                                <span>Reproduced Figs. 2 and 4 of Zhang, Mallik and Letaief (IEEE Trans. Wireless Commun., 2009) in MATLAB: energy detection in AWGN and Rayleigh fading with n-out-of-K voting at a fusion centre. The reproduced curves matched digitised points from the paper with a median relative error of 0.4% (Fig. 2) and 0.35% (Fig. 4). Extended the study to Chair&ndash;Varshney weighted fusion for radios with unequal SNRs; at a &plusmn;6 dB SNR spread in AWGN, the weighted rule gave roughly 6&times; lower total error than the best unweighted vote. Results were cross-checked with Monte Carlo simulation and an automated MATLAB test suite.</span>
+                            </div>
+                        </div>
+
+                        <h4>Tools Used</h4>
+                        <div class="tool-tags">
+                            <span class="tool-tag">MATLAB</span>
+                            <span class="tool-tag">Simulink</span>
+                            <span class="tool-tag">Signal Processing Toolbox</span>
+                            <span class="tool-tag">Statistics &amp; Machine Learning Toolbox</span>
+                            <span class="tool-tag">Monte Carlo Simulation</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="course-gallery">
+                            <figure class="gallery-figure">
+                                <img src="Photos/Coursework/dsp-comms/lab2-am-overmodulation.png" alt="MATLAB figure with three stacked plots: 100 Hz message signal, 1 kHz carrier, and the amplitude-modulated waveform at modulation index 1.2 with upper and lower envelopes crossing zero">
+                                <figcaption>Lab 2 &mdash; AM at modulation index 1.2. Message, carrier and modulated waveform; the upper and lower envelopes cross, showing overmodulation and envelope reversal.</figcaption>
+                            </figure>
+                            <figure class="gallery-figure">
+                                <img src="Photos/Coursework/dsp-comms/assessment1-notch-filter-spectrum.png" alt="MATLAB magnitude spectrum of the received 16-QAM signal before and after a 50 Hz notch filter, with peaks at plus and minus 500 Hz and the interference components near 0 Hz removed after filtering">
+                                <figcaption>Lab Assessment 1 &mdash; Received 16-QAM spectrum before and after the 50 Hz notch filter. The interference components either side of 0 Hz are removed, leaving the signal components at &plusmn;500 Hz.</figcaption>
+                            </figure>
+                            <figure class="gallery-figure">
+                                <img src="Photos/Coursework/dsp-comms/project2-fig2-reproduction.png" alt="Log-scale plot of total error rate versus energy-detection threshold for n-out-of-10 voting rules n equals 1 to 10, with reproduced curves passing through the paper's plotted points and the overall minimum marked at n equals 5, lambda 28.73">
+                                <figcaption>Group Project &mdash; Reproduction of Fig. 2 from Zhang et al. (2009): total error rate versus energy-detection threshold for each n-out-of-10 voting rule. Circles are the paper's plotted points; the star marks the overall minimum (n = 5, &lambda; = 28.73).</figcaption>
+                            </figure>
+                            <figure class="gallery-figure">
+                                <img src="Photos/Coursework/dsp-comms/project2-chair-varshney-snr-spread.png" alt="Two log-scale plots of total error rate versus SNR spread for AWGN and Rayleigh channels, comparing Chair-Varshney weighted fusion against the best n-out-of-K vote">
+                                <figcaption>Group Project extension &mdash; Chair&ndash;Varshney weighted fusion versus the best n-out-of-K vote as the SNR spread between radios increases (AWGN left, Rayleigh right). The weighted rule&rsquo;s advantage grows with spread.</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sensors and Measurement Technology -->
+        <div class="course-card" id="sensors-measurement">
+            <div class="course-card-header">
+                <div>
+                    <h3>Sensors and Measurement Technology</h3>
+                    <div class="course-meta">
+                        <span class="course-tag">Year 6 &mdash; Sem 2</span>
+                        <span class="course-tag">EEET1413</span>
+                        <span class="course-tag">Instrumentation</span>
+                        <span class="course-tag">NI Multisim</span>
+                    </div>
+                </div>
+            </div>
+            <div class="course-body">
+                <p class="course-overview">Sensor principles, signal conditioning and measurement-system design, taught through NI Multisim labs on op-amps, Hall-effect and optical sensors and power-line noise. Applied in an individual dynamic-sensor and ADC design assignment and a group project to design a client-facing temperature measurement system from sensor selection through to signal conditioning, noise analysis and calibration.</p>
+
+                <div class="course-columns">
+                    <div class="course-text">
+                        <h4>Topics Covered</h4>
+                        <ul>
+                            <li>Static and dynamic sensor characteristics: calibration curves, sensitivity, first-order (time-constant) response</li>
+                            <li>Signal conditioning circuits: buffers, level shifting, difference amplifiers and comparators</li>
+                            <li>ADC resolution, quantisation and voltage-to-count conversion</li>
+                            <li>Hall-effect, optical (LED/photodiode) and thermistor sensors</li>
+                            <li>Power-supply noise injection and LC filtering</li>
+                            <li>Calibration, accuracy and error analysis; sensor selection from datasheets</li>
+                        </ul>
+
+                        <h4>Lab Breakdown</h4>
+                        <div class="lab-list">
+                            <div class="lab-item">
+                                <strong>Lab 1 &mdash; Multisim &amp; Operational Amplifiers</strong>
+                                <span>Simulated non-inverting, inverting and differential amplifier configurations in NI Multisim, including common-mode cancellation in a unity-gain difference amplifier.</span>
+                            </div>
+                            <div class="lab-item">
+                                <strong>Lab 2 &mdash; Hall-Effect Sensing &amp; BLDC Motor</strong>
+                                <span>Characterised the OHN3019U Hall-effect sensor against a varying magnetic flux, then used three Hall channels with a commutation decoder to drive a BLDC motor bridge, examining speed and rotation direction at 2&nbsp;V, 6&nbsp;V and 9&nbsp;V supply.</span>
+                            </div>
+                            <div class="lab-item">
+                                <strong>Lab 3 &mdash; Optical Devices</strong>
+                                <span>Designed test methods for an OPS665 LED transmitter and OPS69x photodiode receiver, plotted forward I&ndash;V curves with DC sweeps for comparison against datasheets, and analysed the frequency response with PCB parasitic capacitance.</span>
+                            </div>
+                            <div class="lab-item">
+                                <strong>Lab 4 &mdash; Power-Line Noise &amp; Filtering</strong>
+                                <span>Injected thermal noise onto the &plusmn;12&nbsp;V rails of a gain-of-3 non-inverting amplifier and designed LC T-filters for each rail. AC sweep measured a 34.88&nbsp;kHz &minus;3&nbsp;dB bandwidth and a resonant peak near 20&nbsp;kHz; amplifier gain measured 2.9995 with filtering against a calculated 3, with a clean output waveform. Included a calculated damping-resistor study.</span>
+                            </div>
+                        </div>
+
+                        <h4>Assignment Work</h4>
+                        <div class="lab-list">
+                            <div class="lab-item">
+                                <strong>Individual Assignment &mdash; Dynamic Sensor, ADC &amp; Warning System</strong>
+                                <span>Derived the first-order transfer function of a temperature sensor (&tau; = 17&nbsp;s) and modelled its response to a stepped temperature profile. Designed an LM358 level-shifting difference amplifier mapping the sensor output to a 0.2&ndash;4.8&nbsp;V, 16-bit ADC input (simulated endpoints 0.2017&nbsp;V and 4.8011&nbsp;V), an LM358 comparator driving a 2N7000 low-side LED warning switch at the 15&nbsp;&deg;C threshold, and a switched vibration-compensation stage.</span>
+                            </div>
+                            <div class="lab-item">
+                                <strong>Group Design Project &mdash; Sub-Zero Temperature Measurement System</strong>
+                                <span>Interpreted a chemistry client&rsquo;s brief, defined system specifications and shortlisted four DigiKey temperature probes. Designed a 741 op-amp signal-conditioning circuit for a Vishay NTCLE100E3101GB0 NTC thermistor, scaling &minus;20 to &minus;10&nbsp;&deg;C to 0&ndash;5&nbsp;V. Simulation gave an average sensitivity of 0.4995&nbsp;V/&deg;C (target 0.5&nbsp;V/&deg;C) with a maximum deviation of 5.87&nbsp;mV. Assessed thermal noise injected on the 3.3&nbsp;V and &plusmn;15&nbsp;V rails and produced a piecewise-linear post-ADC calibration table.</span>
+                            </div>
+                        </div>
+
+                        <h4>Tools Used</h4>
+                        <div class="tool-tags">
+                            <span class="tool-tag">NI Multisim</span>
+                            <span class="tool-tag">AC / DC / Parameter Sweep</span>
+                            <span class="tool-tag">LM358 &amp; 741 Op-Amps</span>
+                            <span class="tool-tag">Component Datasheets</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="course-gallery">
+                            <figure class="gallery-figure">
+                                <img src="Photos/Coursework/sensors-measurement/group-ntc-scc-schematic.png" alt="Multisim schematic of the NTC thermistor signal-conditioning circuit: 3.3V excitation divider with trimmer, 741 voltage-follower buffers on the thermistor and reference dividers, and a 741 difference amplifier producing the ADC output voltage">
+                                <figcaption>Group Project &mdash; NTC thermistor signal-conditioning circuit. Buffered 3.3&nbsp;V excitation, thermistor and reference dividers feed a 741 difference amplifier scaling &minus;20 to &minus;10&nbsp;&deg;C to 0&ndash;5&nbsp;V.</figcaption>
+                            </figure>
+                            <figure class="gallery-figure">
+                                <img src="Photos/Coursework/sensors-measurement/group-scc-calibration-curve.png" alt="Plot of simulated signal-conditioning output voltage versus temperature from -20 to -10 degrees C with a deviation-from-ideal subplot in millivolts">
+                                <figcaption>Group Project &mdash; Simulated calibration curve at 1&nbsp;&deg;C steps against the ideal 0.5&nbsp;V/&deg;C transfer, with deviation from ideal (maximum about 5.9&nbsp;mV).</figcaption>
+                            </figure>
+                            <figure class="gallery-figure">
+                                <img src="Photos/Coursework/sensors-measurement/assignment-top-level-system.png" alt="Multisim top-level circuit with vibration signal and compensation sub-circuits, LM358 difference amplifier, 16-bit ADC driving four hexadecimal displays, and an LM358 comparator driving a warning LED">
+                                <figcaption>Individual Assignment &mdash; Top-level system: vibration compensation, LM358 level shifter, 16-bit ADC with hex display output and comparator-driven warning LED.</figcaption>
+                            </figure>
+                            <figure class="gallery-figure">
+                                <img src="Photos/Coursework/sensors-measurement/lab4-t-filter-ac-sweep.png" alt="Multisim AC sweep magnitude and phase plots of filtered over unfiltered rail voltage for both supply-rail T filters from 1 Hz to 10 GHz">
+                                <figcaption>Lab 4 &mdash; AC sweep of the supply-rail T-filters, showing the resonant peak and roll-off used to measure filter bandwidth.</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
         <!-- ===================== EMBEDDED SYSTEMS ===================== -->
         <h2 class="category-heading">Embedded Systems</h2>
 
@@ -1106,6 +1388,121 @@
                             <figure class="gallery-figure">
                                 <img src="Photos/Coursework/eng-design 3/simulink sims.png" alt="Simulink BMS block diagram showing four subsystems: Fuel Usage, Battery Usage, Prediction NN, Supply and Load Simulation, and Mode Controller">
                                 <figcaption>Simulink Battery Management System (BMS) model. Subsystems include Fuel Usage, Battery Usage, Prediction Neural Network, Supply and Load Simulation, and Mode Controller.</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Capstone (Part B) -->
+        <div class="course-card" id="capstone">
+            <div class="course-card-header">
+                <div>
+                    <h3>Grid-Connected Solar-PV Inverter with Integrated Battery</h3>
+                    <div class="course-meta">
+                        <span class="course-tag">Capstone Project</span>
+                        <span class="course-tag">Year 6 &mdash; Sem 2</span>
+                        <span class="course-tag">OENG1168</span>
+                        <span class="course-tag">Power Electronics &bull; Signal Conditioning</span>
+                        <span class="course-tag">Group Project</span>
+                    </div>
+                </div>
+            </div>
+            <div class="course-body">
+                <p class="course-overview">Final-year engineering capstone (Part B) for the project &ldquo;Development of a grid-connected solar-PV inverter system with integrated battery&rdquo;, completed by a four-person team under academic supervision. Part A (the previous semester) developed and simulated a complete single-phase PV&ndash;battery&ndash;grid system. In Part B, the team narrowed the scope to fit a 12-week practical timeframe, the budget and the available equipment. We built and tested a low-voltage, single-phase half-bridge inverter demonstrator. It combines a TI GaN power stage, isolated voltage and current sensing, a custom signal-conditioning PCB and a TI C2000 microcontroller running closed-loop current control.</p>
+
+                <div class="course-columns">
+                    <div class="course-text">
+                        <h4>Project Scope</h4>
+                        <ul>
+                            <li>Part A (simulation): PV&ndash;battery&ndash;grid architecture modelled in PSIM, including incremental-conductance MPPT, a PV boost converter, bidirectional battery conversion, DC-link regulation, inverter current control and grid synchronisation</li>
+                            <li>Part B (hardware): single-phase half-bridge inverter powered from a ~12&nbsp;V DC bench supply across a split capacitor DC link, driving a resistive laboratory load</li>
+                            <li>Power stage: TI LMG342x GaN half-bridge evaluation module with an output inductor</li>
+                            <li>Control: TI LAUNCHXL-F28379D (C2000) running a proportional-resonant (PR) current controller, generated from PLECS (led by a teammate)</li>
+                            <li>Feedback: isolated voltage sensing (divider + AMC3330 isolated amplifier) and current sensing (LEM LA&nbsp;55-P transducer), conditioned into the microcontroller&rsquo;s ADC input range</li>
+                        </ul>
+
+                        <h4>My Contribution &mdash; Sensing &amp; Hardware Interface</h4>
+                        <ul>
+                            <li>Compared isolated sensing options on cost, channel count and enclosure fit. Selected an AMC3330 isolated amplifier for voltage and adapted a laboratory LEM transducer with a burden resistor for current</li>
+                            <li>Designed the analogue conditioning stages (LM358) that shift the bipolar sensor signals into the unipolar ADC range. The final design has two differential channels (gain 0.62) for the AMC3330&rsquo;s differential output and two non-inverting channels</li>
+                            <li>Imported and repaired the AMC3330 SPICE model in NI Multisim (subcircuit, pin-mapping and ground-domain fixes), then verified the differential stage in simulation</li>
+                            <li>Designed the custom LaunchPad breakout / signal-conditioning PCB (157&nbsp;&times;&nbsp;100&nbsp;mm) and a 40&nbsp;&times;&nbsp;40&nbsp;mm high-voltage divider board in Fusion 360 Electronics. Features include local LM27761 negative-rail and TLV75801 reference/3.3&nbsp;V regulators, a DM7407 PWM buffer with BNC outputs, jumpers and test points. I also prepared the fabrication packages and placed the board order</li>
+                            <li>Built an interim perfboard conditioning prototype for testing while the PCBs were being manufactured</li>
+                            <li>Defined the LaunchPad pin, ADC-channel and power/jumper arrangements. Investigated grounding and reference-domain issues and ADC input protection</li>
+                            <li>Planned the enclosure layout in Fusion 360. Produced the wiring diagrams, bills of materials and a hardware reference sheet for the controller teammate</li>
+                            <li>Took part in assembly and staged bench testing: signal-conditioning checks, PWM and dead-time measurement, current-sensor tuning, and open- and closed-loop inverter tests</li>
+                        </ul>
+
+                        <h4>Outcomes</h4>
+                        <ul>
+                            <li>Assembled, enclosed low-voltage inverter demonstrator integrating the GaN power stage, isolated sensors, custom PCB and C2000 controller</li>
+                            <li>Open-loop sinusoidal output, followed by physical closed-loop current control using real voltage and current feedback through the custom PCB</li>
+                            <li>Closed-loop operation recorded across a sweep of current-reference settings on resistive loads</li>
+                            <li>Further work identified: full calibration of the current-sensing path, quantified tracking error, THD and efficiency measurement, and reintegration of the PV and battery ports</li>
+                        </ul>
+
+                        <h4>Deliverables</h4>
+                        <div class="lab-list">
+                            <div class="lab-item">
+                                <strong>Final Report</strong>
+                                <span>Team technical report covering methodology, PLECS simulation, hardware development, closed-loop results and discussion. I co-authored the methodology, hardware-results and discussion sections and wrote the recommendations.</span>
+                            </div>
+                            <div class="lab-item">
+                                <strong>EnGenius Presentation &amp; Poster</strong>
+                                <span>Project poster and presentation for the end-of-semester showcase. I prepared the hardware and PCB content.</span>
+                            </div>
+                            <div class="lab-item">
+                                <strong>Hardware Demonstrator &amp; Custom PCBs</strong>
+                                <span>Fabricated signal-conditioning and divider boards, integrated with the TI GaN power stage and C2000 LaunchPad in a laboratory enclosure.</span>
+                            </div>
+                            <div class="lab-item">
+                                <strong>Engineering Logbook</strong>
+                                <span>Individual record of design decisions, calculations, simulations, PCB revisions, troubleshooting and test results throughout the semester.</span>
+                            </div>
+                        </div>
+
+                        <h4>Tools Used</h4>
+                        <div class="tool-tags">
+                            <span class="tool-tag">Fusion 360 Electronics</span>
+                            <span class="tool-tag">Fusion 360 CAD</span>
+                            <span class="tool-tag">NI Multisim</span>
+                            <span class="tool-tag">PLECS</span>
+                            <span class="tool-tag">PSIM</span>
+                            <span class="tool-tag">TI C2000 LaunchPad</span>
+                            <span class="tool-tag">Oscilloscope &amp; Bench Instruments</span>
+                            <span class="tool-tag">draw.io</span>
+                            <span class="tool-tag">LaTeX / Overleaf</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="course-gallery">
+                            <figure class="gallery-figure">
+                                <img src="Photos/Coursework/capstone/assembled-inverter-enclosure.jpg" alt="Assembled inverter demonstrator inside a grey enclosure, showing the custom green signal-conditioning PCB mounted with a TI C2000 LaunchPad, a TI GaN half-bridge evaluation board with a toroidal inductor, two large DC-link capacitors and panel-mounted banana terminals">
+                                <figcaption>Assembled low-voltage inverter demonstrator. Custom signal-conditioning PCB and C2000 LaunchPad (top), TI GaN half-bridge evaluation module and output inductor (right), split DC-link capacitors (left) and the AMC3330 isolated voltage-sensing board.</figcaption>
+                            </figure>
+                            <figure class="gallery-figure">
+                                <img src="Photos/Coursework/capstone/signal-conditioning-pcb-3d.png" alt="3D render of a green 157 by 100 millimetre PCB with two LM358 op-amp packages, regulators, a DM7407 buffer IC, two BNC connectors and a LAUNCHXL-F28379D footprint outline">
+                                <figcaption>3D render of my custom LaunchPad breakout / signal-conditioning PCB (Fusion 360 Electronics): four LM358 conditioning channels, local supply and reference regulators, DM7407 PWM buffer and BNC PWM outputs.</figcaption>
+                            </figure>
+                            <figure class="gallery-figure">
+                                <img src="Photos/Coursework/capstone/signal-conditioning-schematic.png" alt="Schematic sheet with a power section containing LM27761 and TLV75801 regulators, LaunchPad header pinouts, two LM358 dual op-amp signal-conditioning stages and a DM7407 PWM buffer">
+                                <figcaption>Signal-conditioning PCB schematic: power section (negative rail, reference and 3.3&nbsp;V regulators), LaunchPad header pinouts, differential and non-inverting LM358 channels, and the DM7407 PWM buffer.</figcaption>
+                            </figure>
+                            <figure class="gallery-figure">
+                                <img src="Photos/Coursework/capstone/amc3330-differential-stage-multisim.png" alt="NI Multisim schematic of a 230 V RMS source, high-voltage divider and AMC3330 isolated amplifier feeding an LM358 differential amplifier with 100 kilohm and 62 kilohm resistors and a 1.55 V offset">
+                                <figcaption>Multisim verification of the voltage-sensing chain: divider and AMC3330 isolated amplifier feeding the LM358 differential stage (gain 0.62) with a 1.55&nbsp;V offset. This is a simulation result, not a mains-voltage hardware test.</figcaption>
+                            </figure>
+                            <figure class="gallery-figure">
+                                <img src="Photos/Coursework/capstone/enclosure-cad-layout.png" alt="Fusion 360 render of an open grey enclosure containing the signal-conditioning PCB with LaunchPad mounted on one wall and the GaN evaluation board with toroidal inductor on the floor">
+                                <figcaption>Fusion 360 enclosure layout, used to plan board placement, cable routing and sensor clearance before assembly.</figcaption>
+                            </figure>
+                            <figure class="gallery-figure">
+                                <img src="Photos/Coursework/capstone/closed-loop-scope-capture.png" alt="Oscilloscope screen showing four 50 Hz waveforms: inverter output voltage, output current, and the conditioned voltage and current feedback signals">
+                                <figcaption>Oscilloscope capture from physical closed-loop testing: inverter output voltage (yellow), output current (blue), and the conditioned voltage (pink) and current (green) feedback signals delivered to the C2000 ADC.</figcaption>
                             </figure>
                         </div>
                     </div>

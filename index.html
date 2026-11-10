@@ -657,6 +657,7 @@
                         <li>Switching Mode Power Supplies</li>
                         <li>Electrical Conversion</li>
                         <li>Electrical Plant</li>
+                        <li>Power Converters</li>
                         <li>High Voltage Engineering</li>
                     </ul>
                 </div>
@@ -667,6 +668,8 @@
                         <li>Electronic Circuits 2</li>
                         <li>Signals and Systems</li>
                         <li>Simulation</li>
+                        <li>DSP for Communications</li>
+                        <li>Sensors and Measurement Technology</li>
                     </ul>
                 </div>
                 <div class="skill-category">
@@ -683,6 +686,7 @@
                     <ul>
                         <li>Engineering Design 2</li>
                         <li>Engineering Design 3</li>
+                        <li>Capstone Project (Solar-PV Inverter)</li>
                         <li>Communication Engineering</li>
                         <li>Research Methods for Engineering</li>
                     </ul>
@@ -707,6 +711,22 @@
                     <span>Manufacturing Prep</span>
                 </div>
                 <span class="project-status status-current">Final Phase</span>
+                <p class="click-hint">Click for details</p>
+            </div>
+
+            <div class="project-card" onclick="openModal('capstone')">
+                <h3>Solar-PV Inverter with Battery Integration</h3>
+                <p class="project-subtitle">Final-Year Capstone &mdash; Custom Sensing &amp; Interface PCB</p>
+                <img class="project-image" src="Photos/Coursework/capstone/assembled-inverter-enclosure.jpg" alt="Assembled low-voltage inverter demonstrator in its enclosure with a custom signal-conditioning PCB, C2000 LaunchPad and TI GaN half-bridge board">
+                <p>Group capstone that built a low-voltage GaN half-bridge inverter with closed-loop current control. I designed the isolated sensing, analogue signal conditioning and custom controller-interface PCB.</p>
+                <div class="tech-stack">
+                    <span>PCB Design</span>
+                    <span>Signal Conditioning</span>
+                    <span>Power Electronics</span>
+                    <span>TI C2000</span>
+                    <span>Multisim</span>
+                </div>
+                <span class="project-status status-complete">Completed</span>
                 <p class="click-hint">Click for details</p>
             </div>
 
@@ -832,6 +852,12 @@
                 <span>Power Systems Analysis</span>
                 <span>Embedded Systems (Bare-Metal C)</span>
                 <span>Harmonic &amp; FFT Analysis</span>
+                <span>Inverter Control (PI / PR)</span>
+                <span>PWM &amp; Space Vector Modulation</span>
+                <span>Analogue Signal Conditioning</span>
+                <span>Isolated Sensing &amp; Instrumentation</span>
+                <span>Digital Filter Design</span>
+                <span>Digital Communications</span>
             </div>
         </div>
 
@@ -868,6 +894,8 @@
                 <span style="background:#0f766e;">PSIM</span>
                 <span style="background:#0f766e;">MATLAB</span>
                 <span style="background:#0f766e;">Simulink</span>
+                <span style="background:#0f766e;">PLECS</span>
+                <span style="background:#0f766e;">TI C2000 (LaunchPad)</span>
                 <span style="background:#0f766e;">NI Multisim</span>
                 <span style="background:#0f766e;">Keil MDK</span>
                 <span style="background:#0f766e;">C Programming</span>
@@ -1272,6 +1300,74 @@
 
                 <h3>Takeaway</h3>
                 <p>Not every project succeeds, but every project teaches something. This experience reinforced the importance of feasibility analysis and calculating key parameters before committing to a full build. The lessons learned here have informed my approach to subsequent projects.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Capstone -->
+    <div class="modal-overlay" id="modal-capstone">
+        <div class="modal">
+            <div class="modal-header">
+                <button class="modal-close" onclick="closeModal('capstone')">&times;</button>
+                <h2>Solar-PV Inverter with Battery Integration</h2>
+                <p class="subtitle">Final-Year Capstone &mdash; Custom Sensing &amp; Interface PCB</p>
+            </div>
+            <div class="modal-body">
+                <h3>Project Overview</h3>
+                <p>RMIT final-year capstone project &ldquo;Development of a grid-connected solar-PV inverter system with integrated battery&rdquo;, completed by a four-person team. In the first semester we designed and simulated a complete single-phase PV&ndash;battery&ndash;grid system in PSIM, covering MPPT, battery conversion, DC-link regulation and grid synchronisation. In the second semester, working within a 12-week practical timeframe and budget, the team built a physical low-voltage half-bridge inverter demonstrator. It uses a TI GaN power stage, isolated voltage and current sensing, a custom signal-conditioning PCB and a TI C2000 microcontroller running proportional-resonant (PR) current control.</p>
+
+                <div class="modal-image-grid">
+                    <figure class="reference-image">
+                        <img src="Photos/Coursework/capstone/assembled-inverter-enclosure.jpg" alt="Assembled inverter demonstrator inside its enclosure">
+                        <figcaption>Assembled demonstrator: custom PCB and C2000 LaunchPad (top), GaN half-bridge module and output inductor (right), split DC-link capacitors (left).</figcaption>
+                    </figure>
+                    <figure class="reference-image">
+                        <img src="Photos/Coursework/capstone/signal-conditioning-pcb-3d.png" alt="3D render of the custom LaunchPad breakout and signal-conditioning PCB">
+                        <figcaption>3D render of my custom signal-conditioning / LaunchPad breakout PCB (Fusion 360 Electronics).</figcaption>
+                    </figure>
+                    <figure class="reference-image">
+                        <img src="Photos/Coursework/capstone/amc3330-differential-stage-multisim.png" alt="Multisim schematic of the AMC3330 isolated amplifier feeding an LM358 differential stage">
+                        <figcaption>Multisim simulation of the isolated voltage-sensing chain and differential conditioning stage.</figcaption>
+                    </figure>
+                    <figure class="reference-image">
+                        <img src="Photos/Coursework/capstone/closed-loop-scope-capture.png" alt="Oscilloscope capture of closed-loop inverter waveforms and conditioned feedback signals">
+                        <figcaption>Closed-loop test: output voltage (yellow), output current (blue), and conditioned voltage (pink) and current (green) feedback signals.</figcaption>
+                    </figure>
+                </div>
+
+                <h3>My Contribution</h3>
+                <p>I led the sensing and hardware-interface work. This connected the power stage to the controller: selecting and conditioning the voltage and current feedback, designing the controller-interface PCB, and integrating the hardware. A teammate led the PLECS modelling and C2000 controller implementation. The final report, poster and testing were shared across the team.</p>
+                <ul>
+                    <li>Selected isolated sensing: AMC3330 isolated amplifier for voltage, LEM LA&nbsp;55-P transducer with burden resistor for current</li>
+                    <li>Designed the LM358 conditioning stages that map the bipolar sensor signals into the ADC range: two differential and two non-inverting channels</li>
+                    <li>Repaired the AMC3330 SPICE model in Multisim and verified the differential stage in simulation</li>
+                    <li>Designed the custom PCB (157&nbsp;&times;&nbsp;100&nbsp;mm) with local regulators, a DM7407 PWM buffer, BNC outputs, jumpers and test points, plus a separate high-voltage divider board. Prepared the fabrication packages and placed the order</li>
+                    <li>Built an interim perfboard prototype, planned the enclosure in Fusion 360, and produced the wiring diagrams, BOMs and a hardware reference sheet for the team</li>
+                    <li>Took part in assembly and staged bench testing, from conditioning checks and PWM/dead-time measurement through to closed-loop operation</li>
+                    <li>Co-authored the methodology, hardware results and discussion sections of the final report and wrote its recommendations</li>
+                </ul>
+
+                <h3>Key Achievements</h3>
+                <ul>
+                    <li>Delivered an assembled, enclosed inverter demonstrator integrating GaN power stage, isolated sensors, custom PCB and C2000 controller</li>
+                    <li>Achieved open-loop sinusoidal output, then physical closed-loop current control using real feedback through my custom PCB</li>
+                    <li>Recorded closed-loop operation across a sweep of current-reference settings on resistive loads</li>
+                    <li>Presented the project (poster and presentation) at RMIT&rsquo;s EnGenius showcase</li>
+                </ul>
+
+                <h3>Skills Developed</h3>
+                <ul>
+                    <li>Isolated voltage and current sensing for power converters</li>
+                    <li>Analogue signal-conditioning design (level shifting, differential amplifiers, reference rails)</li>
+                    <li>Mixed-signal PCB design, fabrication packages and board bring-up</li>
+                    <li>Grounding, reference-domain and ADC-protection considerations in power hardware</li>
+                    <li>Microcontroller hardware interfacing (TI C2000 ADC/PWM pin mapping, power and jumper arrangements)</li>
+                    <li>Staged, safety-focused bench testing and technical reporting in a team</li>
+                </ul>
+
+                <h3>Technical Details</h3>
+                <p>The demonstrator runs a TI LMG342x GaN half-bridge evaluation module from a ~12&nbsp;V DC supply across two series DC-link capacitors, whose midpoint forms the AC load return. Output voltage is sensed through a resistive divider and AMC3330 isolated amplifier. The amplifier&rsquo;s differential output is converted to a single-ended, offset signal by an LM358 differential stage. Output current is sensed with a LEM LA&nbsp;55-P transducer and a burden resistor, followed by a non-inverting conditioning channel. The custom PCB generates its own negative and reference rails (LM27761, TLV75801) and buffers the LaunchPad&rsquo;s PWM outputs (DM7407) to the power stage. Two of its four channels were used in the inverter tests; the others were left for future DC-link, PV or battery measurement. Further work identified in the report includes full calibration of the current-sensing path, quantified tracking error, THD and efficiency measurement, and reintegration of the PV and battery ports.</p>
+                <p><a href="coursework.html#capstone">See the full capstone write-up on the Coursework page &rarr;</a></p>
             </div>
         </div>
     </div>
