@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dual-Resonance Tesla Coil | Alec Christov</title>
+    <meta name="description" content="Currently designing a dual-resonance steady-state Tesla coil, exploring high-voltage RF design and resonant circuit theory.">
+    <link rel="stylesheet" href="../assets/css/site.css">
+    <script defer src="../assets/js/lightbox.js"></script>
+</head>
+<body>
+    <nav class="site-nav dark" aria-label="Main">
+        <ul>
+            <li><a href="../index.html#projects">Projects</a></li>
+            <li><a href="../index.html#about">About</a></li>
+            <li><a href="../index.html#skills">Skills</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="project-hero">
+        <div class="project-width">
+            <p><a href="../index.html#projects">&larr; Back to Projects</a></p>
+            <h1>Dual-Resonance Tesla Coil</h1>
+            <p class="project-subtitle">Steady-State Design</p>
+            <div class="tech-stack">
+                <span>High Voltage</span>
+                <span>RF Design</span>
+                <span>Resonant Circuits</span>
+            </div>
+            <span class="project-status status-current">In Development</span>
+        </div>
+    </header>
+
+    <main class="project-width project-body">
+        <section>
+            <h2>Project Overview</h2>
+            <p>An ongoing project to design and build a dual-resonance steady-state Tesla coil (DRSSTC). This project explores high-voltage RF design, resonant circuit theory, and power electronics at the advanced hobbyist level.</p>
+        </section>
+
+        <section>
+            <h2>How It Works</h2>
+            <p>A Tesla coil is a pair of loosely coupled resonant circuits. In a dual-resonant design, both the primary and the secondary are tuned, so energy builds up in the primary circuit over a short burst and transfers to the secondary, where the voltage rises. A solid-state bridge does the switching in place of a spark gap, and an interrupter limits how long each burst lasts, which keeps the switching devices within their limits.</p>
+        </section>
+
+        <section>
+            <h2>Technical Approach</h2>
+            <p>The DRSSTC approach uses solid-state switching (IGBTs or MOSFETs) to drive the primary coil at its resonant frequency, with feedback from the secondary ensuring the system stays in tune. This allows for controlled, repeatable operation compared to spark-gap designs.</p>
+        </section>
+
+        <section>
+            <h2>Current Progress: Design Work So Far</h2>
+            <div class="steps">
+                <div>
+                    <h3>Researching DRSSTC topology and control strategies</h3>
+                    <p>The topology sets which parts carry the resonant current and how the bridge is controlled, so it has to be settled before the other choices.</p>
+                </div>
+                <div>
+                    <h3>Designing primary and secondary coil geometries</h3>
+                    <p>The size, shape and number of turns set each coil&rsquo;s inductance, which together with its capacitance sets the resonant frequency. The position of the two coils sets how strongly they are coupled.</p>
+                </div>
+                <div>
+                    <h3>Selecting components for the H-bridge driver</h3>
+                    <p>The switching devices have to handle the primary current during each burst and switch fast enough for the operating frequency, and the gate drive has to suit them.</p>
+                </div>
+                <div>
+                    <h3>Planning feedback and interrupter circuits</h3>
+                    <p>Feedback keeps the drive in step with the coil&rsquo;s resonant frequency. The interrupter sets how long and how often each burst runs, which protects the switching devices.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Skills Being Developed</h2>
+            <ul>
+                <li>High-voltage design and safety</li>
+                <li>RF and resonant circuit theory</li>
+                <li>H-bridge and gate driver design</li>
+                <li>Coil winding and tuning techniques</li>
+                <li>EMI considerations and mitigation</li>
+            </ul>
+        </section>
+
+        <nav class="project-links" aria-label="More projects">
+            <a rel="prev" href="capstone.html"><span>&larr; Previous project</span>Solar-PV Inverter with Battery Integration</a>
+            <a rel="next" href="electric-bike.html"><span>Next project &rarr;</span>Electric Bike</a>
+        </nav>
+
+        <section id="contact">
+            <h2>Contact</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="icon">@</div>
+                    <div>
+                        <strong>Email</strong><br>
+                        <a href="mailto:Alecchristov@gmail.com">Alecchristov@gmail.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">&lt;/&gt;</div>
+                    <div>
+                        <strong>GitHub</strong><br>
+                        <a href="https://github.com/Twistov123" target="_blank">github.com/Twistov123</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">in</div>
+                    <div>
+                        <strong>LinkedIn</strong><br>
+                        <a href="https://www.linkedin.com/in/alec-christov-6b1568214" target="_blank">LinkedIn Profile</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer dark">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="../index.html#projects">Projects</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#skills">Skills</a>
+                <a href="../index.html#contact">Contact</a>
+                <a href="https://github.com/Twistov123" target="_blank">GitHub</a>
+            </div>
+            <p class="copyright">&copy; 2026 Alec Christov. All rights reserved.</p>
+            <p>Electrical Design Engineer | Melbourne, Australia</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -44,10 +44,7 @@
         button.setAttribute('aria-label', 'Enlarge image: ' + image.alt);
         image.replaceWith(button);
         button.append(image);
-        button.addEventListener('click', event => {
-            event.stopPropagation();
-            open(button, image);
-        });
+        button.addEventListener('click', () => open(button, image));
     });
 
     big.addEventListener('load', fit);
@@ -55,8 +52,6 @@
     dialog.addEventListener('click', event => {
         if (event.target !== big && !caption.contains(event.target)) dialog.close();
     });
-    // Escape closes only the image, not a pop-up underneath it.
-    dialog.addEventListener('keydown', event => event.stopPropagation());
     dialog.addEventListener('close', () => {
         document.documentElement.style.overflow = '';
         document.documentElement.style.paddingRight = '';
