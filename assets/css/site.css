@@ -67,11 +67,12 @@ p { max-width: 75ch; }
     position: fixed;
     inset: 0 0 auto;
     z-index: 1000;
+    min-height: 54px;
 }
 
 .site-nav ul { display: flex; justify-content: center; gap: 2rem; list-style: none; }
 .site-nav a { color: var(--text); font-weight: 500; }
-.site-nav a:hover { color: var(--accent); text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current] { color: var(--accent); text-decoration: none; }
 
 /* ---- Hero ---- */
 .hero, .page-hero {
@@ -144,6 +145,9 @@ p { max-width: 75ch; }
 /* ---- Push button ---- */
 .tact { width: 64px; height: 64px; margin-top: 0.75rem; padding: 0; border: 0; border-radius: 9px; background: none; cursor: pointer; touch-action: manipulation; }
 .tact svg { display: block; }
+.tact { position: relative; }
+.press-me { position: absolute; left: calc(100% + 16px); top: 14px; padding: 0.3rem 0.6rem; border-radius: 3px; background: #f1c21b; color: #161616; font-size: 0.85rem; font-weight: 700; line-height: 1.2; white-space: nowrap; transform: rotate(-7deg); box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5); }
+.press-me::before { content: ""; position: absolute; right: 100%; top: 50%; border: 6px solid transparent; border-right-color: #f1c21b; border-left: 0; transform: translateY(-50%); }
 .tact-leg { stroke: #c6c6c6; stroke-width: 7; }
 .tact-body { fill: #a8a8a8; stroke: #6f6f6f; stroke-width: 1.5; }
 .tact-shine { stroke: #f4f4f4; stroke-width: 1.5; stroke-opacity: 0.7; }
@@ -417,7 +421,7 @@ p { max-width: 75ch; }
 .project-card { isolation: isolate; }
 .card-pcb { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; border-radius: inherit; pointer-events: none; overflow: hidden; }
 .project-card:has(.card-pcb) h3 { padding-right: 0.75rem; }
-.card-copper { opacity: 0.24; }
+.card-copper { opacity: 0.13; }
 .card-copper path { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
 .card-top { stroke: #fa4d56; }
 .card-bottom { stroke: #4589ff; }
@@ -560,12 +564,11 @@ p { max-width: 75ch; }
 .project-hero .project-subtitle { color: var(--accent); font-size: 1.15rem; margin-bottom: 1.25rem; }
 
 .project-body { padding-block: 2.25rem 3rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
-/* The index's rail sits left of the project, so the heading moves across to line up with it. */
-.with-index .page-content { max-width: calc(1080px + 88px + 2 * var(--gutter)); }
+/* The heading lines up with the text below it. */
 .with-index .toc { margin-top: 2.25rem; }
 .with-index .toc-category a { white-space: normal; padding-block: 0.35rem; line-height: 1.35; }
 @media (min-width: 901px) and (hover: hover) {
-    .with-index .project-hero .project-width { max-width: calc(1080px + 88px + 2 * var(--gutter)); padding-left: calc(var(--gutter) + 88px); }
+    .with-index .project-hero .project-width { max-width: none; padding-left: max(calc((100% - 1080px) / 2), 88px); }
 }
 
 .project-body h2 { font-size: 1.35rem; line-height: 1.3; margin-bottom: 0.75rem; }
@@ -724,9 +727,23 @@ p { max-width: 75ch; }
 .toc-pin[aria-pressed="true"] svg { transform: none; }
 .toc-close { display: none; font-size: 1.5rem; }
 
+/* The panel sits on the left edge of the page. The text stays centred when there is room for that,
+   and otherwise moves over, so the panel never covers it. */
+@media (min-width: 901px) and (hover: hover) {
+    .page-content {
+        --main: 1232px;
+        --bar: 270px;
+        max-width: none;
+        padding-left: 0;
+        gap: 0;
+        overflow-x: clip; /* while the text slides across */
+        grid-template-columns: max(calc((100% + var(--gutter) - var(--main)) / 2), calc(var(--bar) + 32px)) minmax(0, var(--main));
+    }
+    .page-content.is-rail { --bar: 56px; }
+    .with-index .page-content { --main: 1080px; }
+    .page-content .toc { border-left: 0; border-radius: 0 var(--radius) var(--radius) 0; }
+}
 .is-open .toc, .is-rail .toc, .is-peek .toc { z-index: 5; width: 270px; transition: width 0.22s ease, box-shadow 0.22s ease; }
-.is-rail, .is-peek { grid-template-columns: 56px minmax(0, 1fr); }
-.is-peek .toc { box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28); }
 .is-rail .toc { width: 56px; scrollbar-width: none; }
 
 /* Fixed widths stop the list rewrapping while the panel changes size. */
@@ -804,9 +821,16 @@ p { max-width: 75ch; }
     .hero h1 { font-size: 2.3rem; }
     .page-hero h1 { font-size: 1.9rem; }
     .site-nav ul { gap: 1.1rem; font-size: 0.95rem; }
+    .site-nav { display: grid; align-items: center; }
     .about-columns, .course-columns { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
     .project-hero h1 { font-size: 1.9rem; }
     .project-intro { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+}
+
+@media (max-width: 520px) {
+    .site-nav { padding: 0 8px; height: 54px; }
+    .site-nav ul { justify-content: space-evenly; gap: 0; font-size: clamp(0.68rem, 3.5vw, 0.95rem); }
+    .site-nav a { display: block; padding: 0.7rem 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

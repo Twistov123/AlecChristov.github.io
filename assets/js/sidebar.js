@@ -94,7 +94,7 @@
         requestAnimationFrame(() => { queued = false; track(); });
     }
 
-    /* ---- Desktop: open, rail, floating ---- */
+    /* ---- Desktop: pinned open, rail, or open while hovered ---- */
     let pinned = store.get();
     let mode = '';
     let intro = false, introLeft = INTRO_MS, introStarted = 0, introTimer = 0, hoverTimer = 0;
@@ -103,16 +103,23 @@
     // Changes the layout without moving the text the visitor is reading.
     function setMode(next) {
         if (mode === next) return;
+        const first = !mode;
         // The first line below the top bar is the one to hold still.
         const line = window.scrollY > 0 && [...document.querySelectorAll(':is(.main-content, .project-body) :is(h2, h3, h4, li, p, .lab-item, figure)')]
             .find(item => item.getBoundingClientRect().top >= 60);
         const before = line ? line.getBoundingClientRect().top : 0;
+        const text = layout.querySelector('.main-content, .project-body'), from = text.getBoundingClientRect().left;
         root.style.overflowAnchor = 'none';
         layout.classList.remove('is-open', 'is-rail', 'is-peek', 'is-drawer');
         layout.classList.add('is-' + next);
         mode = next;
         if (line) window.scrollBy({ top: line.getBoundingClientRect().top - before, behavior: 'instant' });
         root.style.overflowAnchor = '';
+        // The text makes room for the panel, so slide it across rather than jump.
+        const moved = from - text.getBoundingClientRect().left;
+        if (!first && next !== 'drawer' && moved && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            text.animate([{ transform: `translateX(${moved}px)` }, { transform: 'none' }], { duration: 220, easing: 'ease' });
+        }
         reveal();
     }
 
