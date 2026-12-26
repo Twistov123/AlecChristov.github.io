@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coursework | Alec Christov</title>
     <link rel="stylesheet" href="assets/css/site.css">
+    <script defer src="assets/js/lightbox.js"></script>
+    <script defer src="assets/js/sidebar.js"></script>
 </head>
 <body class="light">
 
@@ -1000,7 +1002,7 @@
                     <div>
                         <div class="course-gallery">
                             <figure class="gallery-figure">
-                                <img src="Photos/Coursework/eng-design-2/design2-board.jpg" alt="RMIT EEET2257 pre-fabricated PCB used for Engineering Design 2 testing — green PCB with electrolytic capacitors, DIP IC, resistors, diodes, and orange terminal blocks">
+                                <img src="assets/img/design2-board.jpg" alt="RMIT EEET2257 pre-fabricated PCB used for Engineering Design 2 testing — green PCB with electrolytic capacitors, DIP IC, resistors, diodes, and orange terminal blocks">
                                 <figcaption>Milestone 3 — RMIT EEET2257 pre-fabricated reference board used for physical testing. Components include electrolytic capacitors, LM3524-type DIP IC, resistors, diodes, and screw terminal connectors.</figcaption>
                             </figure>
                             <figure class="gallery-figure">
@@ -1288,27 +1290,5 @@
         </div>
     </footer>
 
-    <script>
-        const sections = Array.from(document.querySelectorAll('.course-card[id]'));
-        const tocLinks = Array.from(document.querySelectorAll('.toc-category a[href^="#"]'));
-
-        function updateToc() {
-            const threshold = window.scrollY + window.innerHeight * 0.3;
-            let current = sections[0]?.id ?? null;
-            for (const section of sections) {
-                if (section.offsetTop <= threshold) {
-                    current = section.id;
-                } else {
-                    break;
-                }
-            }
-            tocLinks.forEach(link => {
-                link.classList.toggle('toc-active', link.getAttribute('href') === '#' + current);
-            });
-        }
-
-        window.addEventListener('scroll', updateToc, { passive: true });
-        updateToc();
-    </script>
 </body>
 </html>

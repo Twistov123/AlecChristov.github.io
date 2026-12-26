@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alec Christov | Electrical Design Engineer</title>
     <link rel="stylesheet" href="assets/css/site.css">
+    <script defer src="assets/js/lightbox.js"></script>
 </head>
 <body class="landing">
     <nav class="site-nav dark" aria-label="Main">
@@ -126,8 +127,8 @@
         <h2>Projects</h2>
         <div class="projects-grid">
 
-            <div class="project-card" onclick="openModal('nda-project')">
-                <h3>NDA Consumer Electronics Project</h3>
+            <div class="project-card">
+                <h3><button type="button" class="card-open" onclick="openModal('nda-project')">NDA Consumer Electronics Project</button></h3>
                 <p class="project-subtitle">Confidential Product Development</p>
                 <p>Electrical design work on a confidential consumer electronics project. Public details are limited to engineering process, skills developed, and technical capabilities demonstrated.</p>
                 <div class="tech-stack">
@@ -141,8 +142,8 @@
                 <p class="click-hint">Click for details</p>
             </div>
 
-            <div class="project-card" onclick="openModal('capstone')">
-                <h3>Solar-PV Inverter with Battery Integration</h3>
+            <div class="project-card">
+                <h3><button type="button" class="card-open" onclick="openModal('capstone')">Solar-PV Inverter with Battery Integration</button></h3>
                 <p class="project-subtitle">Final-Year Capstone &mdash; Custom Sensing &amp; Interface PCB</p>
                 <img class="project-image" src="Photos/Coursework/capstone/assembled-inverter-enclosure.jpg" alt="Assembled low-voltage inverter demonstrator in its enclosure with a custom signal-conditioning PCB, C2000 LaunchPad and TI GaN half-bridge board">
                 <p>Group capstone that built a low-voltage GaN half-bridge inverter with closed-loop current control. I designed the isolated sensing, analogue signal conditioning and custom controller-interface PCB.</p>
@@ -157,8 +158,8 @@
                 <p class="click-hint">Click for details</p>
             </div>
 
-            <div class="project-card" onclick="openModal('tesla-coil')">
-                <h3>Dual-Resonance Tesla Coil</h3>
+            <div class="project-card">
+                <h3><button type="button" class="card-open" onclick="openModal('tesla-coil')">Dual-Resonance Tesla Coil</button></h3>
                 <p class="project-subtitle">Steady-State Design</p>
                 <p>Currently designing a dual-resonance steady-state Tesla coil, exploring high-voltage RF design and resonant circuit theory.</p>
                 <div class="tech-stack">
@@ -170,10 +171,10 @@
                 <p class="click-hint">Click for details</p>
             </div>
 
-            <div class="project-card" onclick="openModal('electric-bike')">
-                <h3>Electric Bike</h3>
+            <div class="project-card">
+                <h3><button type="button" class="card-open" onclick="openModal('electric-bike')">Electric Bike</button></h3>
                 <p class="project-subtitle">Where It All Started</p>
-                <img class="project-image" src="Photos/Ebike1.jpeg" alt="Electric bike wiring and battery integration reference photo">
+                <img class="project-image" src="assets/img/ebike1.jpg" alt="Electric bike wiring and battery integration reference photo">
                 <p>Designed and built a complete electric bike featuring a custom-built lithium battery pack. This project sparked my passion for electrical engineering and hands-on design work.</p>
                 <div class="tech-stack">
                     <span>Battery Design</span>
@@ -184,8 +185,8 @@
                 <p class="click-hint">Click for details</p>
             </div>
 
-            <div class="project-card" onclick="openModal('metal-transformer')">
-                <h3>Metal Melting Transformer</h3>
+            <div class="project-card">
+                <h3><button type="button" class="card-open" onclick="openModal('metal-transformer')">Metal Melting Transformer</button></h3>
                 <p class="project-subtitle">DIY High-Power Project</p>
                 <p>Built a DIY microwave transformer metal melting rig capable of melting metals. Involved high-current transformer design and thermal management considerations.</p>
                 <div class="tech-stack">
@@ -197,10 +198,10 @@
                 <p class="click-hint">Click for details</p>
             </div>
 
-            <div class="project-card" onclick="openModal('pv-system')">
-                <h3>Three-Port Standalone PV System</h3>
+            <div class="project-card">
+                <h3><button type="button" class="card-open" onclick="openModal('pv-system')">Three-Port Standalone PV System</button></h3>
                 <p class="project-subtitle">Custom Management PCB</p>
-                <img class="project-image" src="Photos/PVsystem1.jpeg" alt="Standalone photovoltaic system prototype reference photo">
+                <img class="project-image" src="assets/img/pvsystem1.jpg" alt="Standalone photovoltaic system prototype reference photo">
                 <p>Developed a standalone photovoltaic system with Wi-Fi-enabled power management and sensing, all managed by a custom-designed PCB for monitoring and control.</p>
                 <div class="tech-stack">
                     <span>PCB Design</span>
@@ -212,10 +213,10 @@
                 <p class="click-hint">Click for details</p>
             </div>
 
-            <div class="project-card" onclick="openModal('lithium-charging')">
-                <h3>Lithium Ion Charging Circuits</h3>
+            <div class="project-card">
+                <h3><button type="button" class="card-open" onclick="openModal('lithium-charging')">Lithium Ion Charging Circuits</button></h3>
                 <p class="project-subtitle">Custom Battery Management</p>
-                <img class="project-image" src="Photos/LipoCharging.jpeg" alt="Lithium-ion charging circuit reference photo">
+                <img class="project-image" src="assets/img/lipo-charging.jpg" alt="Lithium-ion charging circuit reference photo">
                 <p>Designed and built custom lithium ion charging circuit boards for safe and efficient battery charging across various projects.</p>
                 <div class="tech-stack">
                     <span>PCB Design</span>
@@ -227,10 +228,10 @@
             </div>
 
 
-            <div class="project-card" onclick="openModal('bench-psu')">
-                <h3>DIY 30V 5A Lab Bench Power Supply</h3>
+            <div class="project-card">
+                <h3><button type="button" class="card-open" onclick="openModal('bench-psu')">DIY 30V 5A Lab Bench Power Supply</button></h3>
                 <p class="project-subtitle">Build Project (Not Original Design)</p>
-                <img class="project-image" src="Photos/PowerSupply1.jpeg" alt="DIY bench power supply assembly reference photo">
+                <img class="project-image" src="assets/img/power-supply1.jpg" alt="DIY bench power supply assembly reference photo">
                 <p>Built a variable lab bench power supply following an existing design. Features 0-30V output at up to 5A with digital voltage/current display and control.</p>
                 <div class="tech-stack">
                     <span>Power Electronics</span>
@@ -241,10 +242,10 @@
                 <p class="click-hint">Click for details</p>
             </div>
 
-            <div class="project-card" onclick="openModal('wind-turbine')">
-                <h3>DIY Wind Turbine</h3>
+            <div class="project-card">
+                <h3><button type="button" class="card-open" onclick="openModal('wind-turbine')">DIY Wind Turbine</button></h3>
                 <p class="project-subtitle">Renewable Energy Exploration</p>
-                <img class="project-image" src="Photos/WindTurbine.jpeg" alt="DIY wind turbine aluminium rotor prototype reference photo">
+                <img class="project-image" src="assets/img/wind-turbine.jpg" alt="DIY wind turbine aluminium rotor prototype reference photo">
                 <p>Explored renewable energy generation by attempting to build a wind turbine using a repurposed electric bike hub motor as a generator. Project discontinued due to feasibility issues.</p>
                 <div class="tech-stack">
                     <span>Renewable Energy</span>
@@ -404,15 +405,15 @@
 
                 <div class="modal-image-grid">
                     <figure class="reference-image">
-                        <img src="Photos/Ebike1.jpeg" alt="Electric bike build with wiring exposed during integration">
+                        <img src="assets/img/ebike1.jpg" alt="Electric bike build with wiring exposed during integration">
                         <figcaption>Electrical integration work during the electric bike build.</figcaption>
                     </figure>
                     <figure class="reference-image">
-                        <img src="Photos/Ebike2.jpeg" alt="Electric bike lighting and controls during night testing">
+                        <img src="assets/img/ebike2.jpg" alt="Electric bike lighting and controls during night testing">
                         <figcaption>Night testing of the finished bike electronics.</figcaption>
                     </figure>
                     <figure class="reference-image">
-                        <img src="Photos/Ebike4.jpeg" alt="Electric bike battery pack assembly and workshop setup">
+                        <img src="assets/img/ebike4.jpg" alt="Electric bike battery pack assembly and workshop setup">
                         <figcaption>Battery pack assembly and bench validation for the electric bike.</figcaption>
                     </figure>
                 </div>
@@ -490,11 +491,11 @@
 
                 <div class="modal-image-grid">
                     <figure class="reference-image">
-                        <img src="Photos/PVsystem1.jpeg" alt="Standalone photovoltaic system prototype and control hardware">
+                        <img src="assets/img/pvsystem1.jpg" alt="Standalone photovoltaic system prototype and control hardware">
                         <figcaption>PV system prototype and control hardware.</figcaption>
                     </figure>
                     <figure class="reference-image">
-                        <img src="Photos/PVsystem2.jpeg" alt="Standalone photovoltaic system wiring and electronics">
+                        <img src="assets/img/pvsystem2.jpg" alt="Standalone photovoltaic system wiring and electronics">
                         <figcaption>PV system wiring and electronics setup.</figcaption>
                     </figure>
                     <figure class="reference-image">
@@ -541,11 +542,11 @@
 
                 <div class="modal-image-grid">
                     <figure class="reference-image">
-                        <img src="Photos/LipoCharging.jpeg" alt="Lithium-ion charging circuit board reference">
+                        <img src="assets/img/lipo-charging.jpg" alt="Lithium-ion charging circuit board reference">
                         <figcaption>Lithium-ion charging circuit reference.</figcaption>
                     </figure>
                     <figure class="reference-image">
-                        <img src="Photos/Ebike3.jpeg" alt="Lithium-ion cells and charging equipment on a workbench">
+                        <img src="assets/img/ebike3.jpg" alt="Lithium-ion cells and charging equipment on a workbench">
                         <figcaption>Cell preparation and charging setup used while developing battery workflows.</figcaption>
                     </figure>
                 </div>
@@ -629,11 +630,11 @@
 
                 <div class="modal-image-grid">
                     <figure class="reference-image">
-                        <img src="Photos/PowerSupply1.jpeg" alt="DIY bench power supply assembled in a red enclosure">
+                        <img src="assets/img/power-supply1.jpg" alt="DIY bench power supply assembled in a red enclosure">
                         <figcaption>Assembly and wiring stage for the DIY bench power supply.</figcaption>
                     </figure>
                     <figure class="reference-image">
-                        <img src="Photos/PowerSupply2.jpeg" alt="DIY bench power supply with soldering and test equipment">
+                        <img src="assets/img/power-supply2.jpg" alt="DIY bench power supply with soldering and test equipment">
                         <figcaption>Bench testing and tool setup for the DIY power supply.</figcaption>
                     </figure>
                 </div>
@@ -687,7 +688,7 @@
 
                 <div class="modal-image-grid">
                     <figure class="reference-image">
-                        <img src="Photos/WindTurbine.jpeg" alt="Aluminium rotor prototype for a DIY wind turbine">
+                        <img src="assets/img/wind-turbine.jpg" alt="Aluminium rotor prototype for a DIY wind turbine">
                         <figcaption>Aluminium rotor prototype from the discontinued wind turbine build.</figcaption>
                     </figure>
                 </div>
@@ -906,7 +907,9 @@
 
     <script>
         function openModal(projectId) {
-            document.getElementById('modal-' + projectId).classList.add('active');
+            const popup = document.getElementById('modal-' + projectId);
+            popup.classList.add('active');
+            popup.querySelector('.modal-close').focus();
             document.body.style.overflow = 'hidden';
         }
 
@@ -914,18 +917,6 @@
             document.getElementById('modal-' + projectId).classList.remove('active');
             document.body.style.overflow = 'auto';
         }
-
-        // Open a project card from the keyboard
-        document.querySelectorAll('.project-card').forEach(card => {
-            card.tabIndex = 0;
-            card.setAttribute('role', 'button');
-            card.addEventListener('keydown', e => {
-                if (e.key !== 'Enter' && e.key !== ' ') return;
-                e.preventDefault();
-                card.click();
-                document.querySelector('.modal-overlay.active .modal-close').focus();
-            });
-        });
 
         // Close modal when clicking outside
         document.querySelectorAll('.modal-overlay').forEach(overlay => {
