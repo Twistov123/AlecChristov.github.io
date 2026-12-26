@@ -58,7 +58,7 @@
                     <li>Implemented MPPT solar charge control</li>
                     <li>Integrated Wi-Fi microcontroller for remote monitoring and data logging</li>
                     <li>Created power sensing circuits for voltage and current monitoring</li>
-                    <li>Developed complete standalone system requiring no grid connection</li>
+                    <li>Developed complete standalone system with automatic switchover to the grid when the battery is low</li>
                 </ul>
             </section>
             <section>
@@ -86,6 +86,7 @@
 
         <section>
             <h2>The Custom PCB</h2>
+            <p>The solar charge controller and the inverter are commercial units that I bought and integrated. The custom PCB is the part I designed.</p>
             <p>The board switches the system&rsquo;s AC output between two sources: the inverter and the grid. It measures the battery voltage, and when the battery is low it stops the inverter and switches the output to the grid. Once the battery has recovered, it switches back to the inverter.</p>
             <p>It also measures temperature, and a Wi-Fi microcontroller sends the system&rsquo;s readings online for monitoring and data logging.</p>
         </section>
