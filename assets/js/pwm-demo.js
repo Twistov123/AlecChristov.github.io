@@ -6,7 +6,7 @@
     const PERIODS = 4, W = 400, HIGH = 14, LOW = 86;
 
     const demo = document.createElement('div');
-    demo.className = 'pwm dark';
+    demo.className = 'pwm';
     demo.setAttribute('role', 'group');
     demo.setAttribute('aria-label', 'PWM demo');
     demo.innerHTML = `
@@ -19,7 +19,7 @@
             <path class="pwm-grid" d="M0 ${HIGH}H${W}M0 ${LOW}H${W}"/><path class="pwm-average"/><path class="pwm-signal"/></svg>
         <svg class="pwm-led" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
             <defs><radialGradient id="pwm-glow"><stop offset="0.25" stop-color="#ff832b" stop-opacity="0.7"/><stop offset="1" stop-color="#ff832b" stop-opacity="0"/></radialGradient></defs>
-            <circle class="pwm-lit" cx="40" cy="40" r="40" fill="url(#pwm-glow)"/><circle cx="40" cy="40" r="15" fill="#393939" stroke="#c6c6c6" stroke-width="2"/><circle class="pwm-lit" cx="40" cy="40" r="14" fill="#ff832b"/></svg>
+            <circle class="pwm-lit" cx="40" cy="40" r="40" fill="url(#pwm-glow)"/><circle cx="40" cy="40" r="15" fill="#c6c6c6" stroke="#6f6f6f" stroke-width="2"/><circle class="pwm-lit" cx="40" cy="40" r="14" fill="#ff832b"/></svg>
         <p class="pwm-key"><span class="pwm-key-signal">Signal</span><span class="pwm-key-average">Average: <b></b> of the supply voltage</span></p>`;
     card.after(demo);
 
