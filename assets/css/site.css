@@ -146,7 +146,8 @@ p { max-width: 75ch; }
 .tact { width: 64px; height: 64px; margin-top: 0.75rem; padding: 0; border: 0; border-radius: 9px; background: none; cursor: pointer; touch-action: manipulation; }
 .tact svg { display: block; }
 .tact { position: relative; }
-.press-me { position: absolute; left: calc(100% + 16px); top: 14px; padding: 0.3rem 0.6rem; border-radius: 3px; background: #f1c21b; color: #161616; font-size: 0.85rem; font-weight: 700; line-height: 1.2; white-space: nowrap; transform: rotate(-7deg); box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5); }
+.press-me { position: absolute; left: calc(100% + 16px); top: 14px; padding: 0.3rem 0.6rem; border-radius: 3px; background: #f1c21b; color: #161616; font-size: 0.85rem; font-weight: 700; line-height: 1.2; white-space: nowrap; transform: rotate(-7deg); box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5); opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+.mouse-in-core .press-me, .tact:focus-visible .press-me { opacity: 1; pointer-events: auto; }
 .press-me::before { content: ""; position: absolute; right: 100%; top: 50%; border: 6px solid transparent; border-right-color: #f1c21b; border-left: 0; transform: translateY(-50%); }
 .tact-leg { stroke: #c6c6c6; stroke-width: 7; }
 .tact-body { fill: #a8a8a8; stroke: #6f6f6f; stroke-width: 1.5; }
@@ -426,11 +427,10 @@ p { max-width: 75ch; }
 .card-top { stroke: #fa4d56; }
 .card-bottom { stroke: #4589ff; }
 .card-vias { fill: var(--surface); stroke: #42be65; stroke-width: 2; }
-.card-led { fill: var(--bg-deep); stroke: currentColor; stroke-width: 1.5; transition: fill 0.2s; }
-.card-glow { fill: currentColor; opacity: 0; filter: blur(5px); transition: opacity 0.2s; }
-.project-card:hover .card-led, .project-card:focus-within .card-led { fill: currentColor; }
-.project-card:hover .card-glow, .project-card:focus-within .card-glow { opacity: 0.6; }
-@media (hover: none) { .card-led { fill: currentColor; } .card-glow { opacity: 0.6; } }
+.card-led { position: absolute; z-index: -1; top: 8px; right: 6px; width: 12px; height: 12px; border: 1.5px solid; border-radius: 50%; background: var(--bg-deep); pointer-events: none; }
+.card-led i { position: absolute; inset: -14px; border-radius: 50%; opacity: 0; transition: opacity 0.2s; }
+.project-card:hover .card-led i, .project-card:focus-within .card-led i { opacity: 1; }
+@media (hover: none) { .card-led i { opacity: 1; } }
 
 /* ---- Enlarged images ---- */
 .zoom {

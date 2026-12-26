@@ -66,8 +66,7 @@
             }
         }
         const x = w - 12;
-        return `<g class="card-copper"><path class="card-bottom" d="${copper[1]}"/><path class="card-top" d="${copper[0]}M${x} 14V${h - 24}L${x - 8} ${h - 16}V${h}"/><g class="card-vias">${vias}</g></g>` +
-            `<circle class="card-glow" cx="${x}" cy="14" r="16"/><circle class="card-led" cx="${x}" cy="14" r="5"/>`;
+        return `<g class="card-copper"><path class="card-bottom" d="${copper[1]}"/><path class="card-top" d="${copper[0]}M${x} 14V${h - 24}L${x - 8} ${h - 16}V${h}"/><g class="card-vias">${vias}</g></g>`;
     }
 
     document.querySelectorAll('.project-card').forEach((card, i) => {
@@ -75,8 +74,16 @@
         svg.setAttribute('class', 'card-pcb');
         svg.setAttribute('aria-hidden', 'true');
         svg.setAttribute('focusable', 'false');
-        svg.style.color = getComputedStyle(card.querySelector('.project-status')).color;
-        card.prepend(svg);
+        // Colours are fixed here and hovering only fades the light in, because Safari draws
+        // blurred SVG shapes and shadows wrongly when their colour changes on hover.
+        const led = document.createElement('span');
+        led.className = 'card-led';
+        const colour = getComputedStyle(card.querySelector('.project-status')).color;
+        led.style.borderColor = colour;
+        const light = document.createElement('i');
+        light.style.background = `radial-gradient(circle, ${colour} 0 6px, ${colour.replace('rgb(', 'rgba(').replace(')', ', 0.55)')} 6.5px, ${colour.replace('rgb(', 'rgba(').replace(')', ', 0)')} 18px)`;
+        led.append(light);
+        card.prepend(svg, led);
         let size = '';
         new ResizeObserver(() => {
             const w = card.clientWidth, h = card.clientHeight;

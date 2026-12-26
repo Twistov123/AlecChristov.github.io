@@ -176,4 +176,14 @@
     still.addEventListener('change', () => { choose(); run(); });
     choose();
     run();
+
+    /* ---- The "Press me!" label shows while the mouse is inside the box around the name ---- */
+    function overCore(event) {
+        const box = board.core.getBoundingClientRect();
+        const inside = event.type !== 'pointerleave' && event.pointerType === 'mouse' && event.clientX >= box.left &&
+            event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+        hero.classList.toggle('mouse-in-core', inside);
+    }
+    hero.addEventListener('pointermove', overCore);
+    hero.addEventListener('pointerleave', overCore);
 })();
