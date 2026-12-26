@@ -55,7 +55,7 @@
                 <h2>Key Achievements</h2>
                 <ul>
                     <li>Designed custom PCB for three-port power management (solar, battery, load)</li>
-                    <li>Implemented MPPT or PWM solar charge control</li>
+                    <li>Implemented MPPT solar charge control</li>
                     <li>Integrated Wi-Fi microcontroller for remote monitoring and data logging</li>
                     <li>Created power sensing circuits for voltage and current monitoring</li>
                     <li>Developed complete standalone system requiring no grid connection</li>
@@ -86,12 +86,13 @@
 
         <section>
             <h2>The Custom PCB</h2>
-            <p>The board brings together the voltage and current sensing circuits and a Wi-Fi microcontroller, which handles remote monitoring and data logging.</p>
+            <p>The board switches the system&rsquo;s AC output between two sources: the inverter and the grid. It measures the battery voltage, and when the battery is low it stops the inverter and switches the output to the grid. Once the battery has recovered, it switches back to the inverter.</p>
+            <p>It also measures temperature, and a Wi-Fi microcontroller sends the system&rsquo;s readings online for monitoring and data logging.</p>
         </section>
 
         <section>
             <h2>Why Remote Monitoring Helps</h2>
-            <p>A standalone system has no grid connection to fall back on, so it helps to notice a problem early. Logged voltage and current readings also show how the system behaves over time.</p>
+            <p>Seeing the battery voltage, temperature and power readings online makes it easier to notice a problem early. Logged voltage and current readings also show how the system behaves over time.</p>
         </section>
 
         <section>
