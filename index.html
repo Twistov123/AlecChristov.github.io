@@ -4,586 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alec Christov | Electrical Design Engineer</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f9f9f9;
-        }
-
-        a {
-            color: #2563eb;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        /* Navigation */
-        nav {
-            background: #1a1a2e;
-            padding: 1rem 2rem;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-        }
-
-        nav ul {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        nav a {
-            color: #fff;
-            font-weight: 500;
-        }
-
-        /* Hero Section */
-        .hero {
-            background:
-                linear-gradient(rgba(8, 40, 18, 0.35), rgba(8, 40, 18, 0.35)),
-                url("Photos/Website backdrop.webp") center center / cover no-repeat;
-            color: #fff;
-            padding: 8rem 2rem 5rem;
-            text-align: center;
-            min-height: 70vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 0.5rem;
-            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
-        }
-
-        .hero .subtitle {
-            font-size: 1.35rem;
-            color: #f8fafc;
-            font-weight: 600;
-            margin-bottom: 0;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
-        }
-
-        .intro-band {
-            background: #22832b;
-            color: #f8fafc;
-            max-width: none;
-            padding: 2.5rem 2rem;
-        }
-
-        .intro-content {
-            max-width: 850px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .intro-content p {
-            font-size: 1.15rem;
-            margin: 0;
-        }
-
-        /* Sections */
-        section {
-            padding: 4rem 2rem;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        section h2 {
-            font-size: 2rem;
-            margin-bottom: 2rem;
-            color: #1a1a2e;
-            border-bottom: 3px solid #2563eb;
-            display: inline-block;
-            padding-bottom: 0.5rem;
-        }
-
-        /* About */
-        .about-columns {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            align-items: start;
-            margin-bottom: 1.5rem;
-        }
-
-        .about p {
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
-        }
-
-        .resume-box {
-            background: #fff;
-            border-radius: 8px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.09);
-            padding: 1.5rem;
-            border-top: 4px solid #2563eb;
-            width: 260px;
-            justify-self: center;
-        }
-
-        .resume-box h3 {
-            color: #1a1a2e;
-            font-size: 1rem;
-            margin-bottom: 0.4rem;
-        }
-
-        .resume-box p {
-            font-size: 0.88rem !important;
-            color: #64748b;
-            margin-bottom: 1.1rem !important;
-        }
-
-        .resume-box .resume-buttons {
-            flex-direction: column;
-            margin-top: 0;
-            gap: 0.65rem;
-        }
-
-        .resume-box .resume-btn {
-            justify-content: center;
-        }
-
-        @media (max-width: 700px) {
-            .about-columns { grid-template-columns: 1fr; }
-        }
-
-        .education {
-            margin-top: 1.5rem;
-            padding: 1rem;
-            background: #fff;
-            border-left: 4px solid #2563eb;
-            border-radius: 4px;
-        }
-
-        .education h3 {
-            color: #1a1a2e;
-            margin-bottom: 0.5rem;
-        }
-
-        /* Projects */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: #fff;
-            border-radius: 8px;
-            padding: 1.5rem;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            transition: transform 0.2s, box-shadow 0.2s;
-            cursor: pointer;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
-        }
-
-        .project-card h3 {
-            color: #1a1a2e;
-            margin-bottom: 0.5rem;
-        }
-
-        .project-card .project-subtitle {
-            color: #2563eb;
-            font-style: italic;
-            font-size: 0.9rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .project-image {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            object-fit: contain;
-            display: block;
-            border-radius: 6px;
-            margin-bottom: 1rem;
-            background: #e2e8f0;
-        }
-
-        .project-card p {
-            color: #666;
-            margin-bottom: 1rem;
-        }
-
-        .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .tech-stack span {
-            background: #e2e8f0;
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            color: #475569;
-        }
-
-        .project-status {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-
-        .status-complete {
-            background: #d1fae5;
-            color: #065f46;
-        }
-
-        .status-current {
-            background: #fef3c7;
-            color: #92400e;
-        }
-
-        .click-hint {
-            color: #2563eb;
-            font-size: 0.85rem;
-            margin-top: 0.5rem;
-            font-style: italic;
-        }
-
-        /* Modal Styles */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-            padding: 2rem;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        .modal {
-            background: #fff;
-            border-radius: 12px;
-            max-width: 800px;
-            max-height: 90vh;
-            overflow-y: auto;
-            width: 100%;
-            position: relative;
-        }
-
-        .modal-header {
-            background: #1a1a2e;
-            color: #fff;
-            padding: 1.5rem 2rem;
-            border-radius: 12px 12px 0 0;
-        }
-
-        .modal-header h2 {
-            margin: 0;
-            border: none;
-            color: #fff;
-        }
-
-        .modal-header .subtitle {
-            color: #a0aec0;
-            margin-top: 0.25rem;
-        }
-
-        .modal-body {
-            padding: 2rem;
-        }
-
-        .modal-body h3 {
-            color: #1a1a2e;
-            margin: 1.5rem 0 0.75rem;
-            font-size: 1.1rem;
-        }
-
-        .modal-body h3:first-child {
-            margin-top: 0;
-        }
-
-        .modal-body p {
-            margin-bottom: 1rem;
-            color: #444;
-        }
-
-        .modal-image-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .reference-image img {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            object-fit: contain;
-            display: block;
-            border-radius: 6px;
-            background: #e2e8f0;
-        }
-
-        .reference-image figcaption {
-            color: #64748b;
-            font-size: 0.85rem;
-            margin-top: 0.35rem;
-        }
-
-        .modal-body ul {
-            margin-left: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .modal-body li {
-            margin-bottom: 0.5rem;
-            color: #444;
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            background: rgba(255,255,255,0.2);
-            border: none;
-            color: #fff;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal-close:hover {
-            background: rgba(255,255,255,0.3);
-        }
-
-        /* NDA Notice */
-        .nda-notice {
-            background: #fef3c7;
-            border: 2px solid #f59e0b;
-            border-radius: 8px;
-            padding: 1rem 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .nda-notice h4 {
-            color: #92400e;
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .nda-notice p {
-            color: #78350f;
-            margin: 0;
-            font-size: 0.95rem;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin-top: 1rem;
-        }
-
-        .skill-category {
-            background: #f8fafc;
-            padding: 1rem;
-            border-radius: 8px;
-            border-left: 3px solid #2563eb;
-        }
-
-        .skill-category h4 {
-            color: #1a1a2e;
-            margin-bottom: 0.75rem;
-            font-size: 0.95rem;
-        }
-
-        .skill-category ul {
-            margin: 0;
-            padding-left: 1.25rem;
-        }
-
-        .skill-category li {
-            font-size: 0.9rem;
-            margin-bottom: 0.35rem;
-        }
-
-        /* Skills */
-        .skills-section {
-            margin-bottom: 2rem;
-        }
-
-        .skills-section h3 {
-            color: #1a1a2e;
-            margin-bottom: 1rem;
-            font-size: 1.2rem;
-        }
-
-        .skills-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-
-        .skills-list span {
-            background: #1a1a2e;
-            color: #fff;
-            padding: 0.5rem 1.25rem;
-            border-radius: 25px;
-        }
-
-        .skills-list.professional span {
-            background: #2563eb;
-        }
-
-        /* Contact */
-        .resume-buttons {
-            display: flex;
-            gap: 1rem;
-            margin-top: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .resume-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.75rem 1.5rem;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            text-decoration: none;
-            transition: background 0.2s, transform 0.1s;
-        }
-
-        .resume-btn:hover { transform: translateY(-1px); text-decoration: none; }
-
-        .resume-btn-view {
-            background: #1a1a2e;
-            color: #fff;
-        }
-
-        .resume-btn-view:hover { background: #2d2d4e; }
-
-        .resume-btn-download {
-            background: #22832b;
-            color: #fff;
-        }
-
-        .resume-btn-download:hover { background: #1a6621; }
-
-        .contact-info {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin-top: 1.5rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .contact-item .icon {
-            width: 40px;
-            height: 40px;
-            background: #1a1a2e;
-            color: #fff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-        }
-
-        /* Footer */
-        footer {
-            background: #1a1a2e;
-            color: #a0aec0;
-            text-align: center;
-            padding: 2rem;
-        }
-
-        footer .footer-content {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        footer .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        footer a {
-            color: #cbd5e0;
-        }
-
-        footer .copyright {
-            font-size: 0.9rem;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            nav ul {
-                gap: 1rem;
-                font-size: 0.9rem;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .modal {
-                margin: 1rem;
-                max-height: 95vh;
-            }
-
-            .modal-body {
-                padding: 1.5rem;
-            }
-
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body>
-    <nav>
+<body class="landing">
+    <nav class="site-nav dark" aria-label="Main">
         <ul>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#about">About</a></li>
@@ -602,13 +26,13 @@
             <p>
                 Welcome to a snapshot of the projects shaping my engineering practice — from hands-on power electronics
                 and renewable energy experiments to confidential product development. Explore the projects below, or
-                visit the <a href="coursework.html" style="color:#86efac;font-weight:600;">Academic Coursework</a> page
+                visit the <a href="coursework.html">Academic Coursework</a> page
                 for an in-depth showcase of university labs, simulations, and design work.
             </p>
         </div>
     </section>
 
-    <section id="about" class="about">
+    <section id="about" class="section about">
         <h2>About Me</h2>
         <div class="about-columns">
             <div class="about-text">
@@ -633,24 +57,27 @@
                 <h3>My Resume</h3>
                 <p>View or download my full CV for a complete overview of experience, education, and skills.</p>
                 <div class="resume-buttons">
-                    <a href="Alec%20Christov%20Resume.pdf" target="_blank" class="resume-btn resume-btn-view">&#128196; View Resume</a>
-                    <a href="Alec%20Christov%20Resume.pdf" download="Alec Christov Resume.pdf" class="resume-btn resume-btn-download">&#8681; Download Resume</a>
+                    <a href="Alec%20Christov%20Resume.pdf" target="_blank" class="btn resume-btn">&#128196; View Resume</a>
+                    <a href="Alec%20Christov%20Resume.pdf" download="Alec Christov Resume.pdf" class="btn btn-outline resume-btn">&#8681; Download Resume</a>
                 </div>
             </div>
         </div>
+    </section>
+
+    <section id="education" class="section">
+        <h2>Education</h2>
         <div class="education">
-            <h3>Education</h3>
             <p><strong>RMIT University</strong> (2020-2026)</p>
             <p>Bachelor of Engineering (Electrical and Electronic Engineering) (Honours) / Bachelor of Business (Management)</p>
         </div>
 
-        <div style="margin-top: 1.25rem;">
-            <a href="coursework.html" style="display: inline-block; background: #2563eb; color: #fff; padding: 0.6rem 1.4rem; border-radius: 6px; font-weight: 500; font-size: 0.95rem;">View Full Coursework Showcase &rarr;</a>
+        <div class="education-action">
+            <a href="coursework.html" class="btn">View Full Coursework Showcase &rarr;</a>
         </div>
 
-        <div class="education" style="margin-top: 1rem;">
+        <div class="education">
             <h3>Relevant Coursework</h3>
-            <div class="skills-grid" style="margin-top: 0.75rem;">
+            <div class="skills-grid">
                 <div class="skill-category">
                     <h4>Power Electronics</h4>
                     <ul>
@@ -695,7 +122,7 @@
         </div>
     </section>
 
-    <section id="projects">
+    <section id="projects" class="section">
         <h2>Projects</h2>
         <div class="projects-grid">
 
@@ -824,16 +251,17 @@
                     <span>Motor/Generator</span>
                     <span>Mechanical Design</span>
                 </div>
-                <span class="project-status" style="background: #fee2e2; color: #991b1b;">Discontinued</span>
+                <span class="project-status status-stopped">Discontinued</span>
                 <p class="click-hint">Click for details</p>
             </div>
 
         </div>
     </section>
 
-    <section id="skills">
+    <section id="skills" class="section">
         <h2>Skills</h2>
 
+        <div class="skills-columns">
         <div class="skills-section">
             <h3>Technical Skills</h3>
             <div class="skills-list">
@@ -863,51 +291,51 @@
 
         <div class="skills-section">
             <h3>Programming Languages</h3>
-            <div class="skills-list" style="--pill-bg: #6d28d9;">
-                <span style="background:#6d28d9;">C</span>
-                <span style="background:#6d28d9;">C++</span>
-                <span style="background:#6d28d9;">Python</span>
-                <span style="background:#6d28d9;">MATLAB</span>
-                <span style="background:#6d28d9;">HTML</span>
-                <span style="background:#6d28d9;">Assembly (ARM)</span>
-                <span style="background:#6d28d9;">Assembly (AVR)</span>
-                <span style="background:#6d28d9;">smartBASIC</span>
+            <div class="skills-list">
+                <span>C</span>
+                <span>C++</span>
+                <span>Python</span>
+                <span>MATLAB</span>
+                <span>HTML</span>
+                <span>Assembly (ARM)</span>
+                <span>Assembly (AVR)</span>
+                <span>smartBASIC</span>
             </div>
         </div>
 
         <div class="skills-section">
             <h3>AI Tools</h3>
-            <div class="skills-list" style="--pill-bg: #b45309;">
-                <span style="background:#b45309;">Claude</span>
-                <span style="background:#b45309;">ChatGPT</span>
-                <span style="background:#b45309;">Gemini</span>
-                <span style="background:#b45309;">Sora</span>
-                <span style="background:#b45309;">Codex</span>
+            <div class="skills-list">
+                <span>Claude</span>
+                <span>ChatGPT</span>
+                <span>Gemini</span>
+                <span>Sora</span>
+                <span>Codex</span>
             </div>
         </div>
 
         <div class="skills-section">
             <h3>Software &amp; Tools</h3>
-            <div class="skills-list" style="--pill-bg: #0f766e;">
-                <span style="background:#0f766e;">Altium Designer</span>
-                <span style="background:#0f766e;">Autodesk Fusion 360 Electronics</span>
-                <span style="background:#0f766e;">PSIM</span>
-                <span style="background:#0f766e;">MATLAB</span>
-                <span style="background:#0f766e;">Simulink</span>
-                <span style="background:#0f766e;">PLECS</span>
-                <span style="background:#0f766e;">TI C2000 (LaunchPad)</span>
-                <span style="background:#0f766e;">NI Multisim</span>
-                <span style="background:#0f766e;">Keil MDK</span>
-                <span style="background:#0f766e;">C Programming</span>
-                <span style="background:#0f766e;">Keysight Oscilloscope</span>
-                <span style="background:#0f766e;">GitHub</span>
-                <span style="background:#0f766e;">Git Version Control</span>
+            <div class="skills-list">
+                <span>Altium Designer</span>
+                <span>Autodesk Fusion 360 Electronics</span>
+                <span>PSIM</span>
+                <span>MATLAB</span>
+                <span>Simulink</span>
+                <span>PLECS</span>
+                <span>TI C2000 (LaunchPad)</span>
+                <span>NI Multisim</span>
+                <span>Keil MDK</span>
+                <span>C Programming</span>
+                <span>Keysight Oscilloscope</span>
+                <span>GitHub</span>
+                <span>Git Version Control</span>
             </div>
         </div>
 
         <div class="skills-section">
             <h3>Professional Skills</h3>
-            <div class="skills-list professional">
+            <div class="skills-list">
                 <span>Leadership</span>
                 <span>Team Coordination</span>
                 <span>Mentoring &amp; Training</span>
@@ -917,9 +345,10 @@
                 <span>Composure Under Pressure</span>
             </div>
         </div>
+        </div>
     </section>
 
-    <section id="contact">
+    <section id="contact" class="section">
         <h2>Contact</h2>
         <p>I'm open to opportunities and would love to hear from you. Feel free to reach out!</p>
         <div class="contact-info">
@@ -947,7 +376,7 @@
         </div>
     </section>
 
-    <footer>
+    <footer class="site-footer dark">
         <div class="footer-content">
             <div class="footer-links">
                 <a href="#projects">Projects</a>
@@ -957,7 +386,7 @@
                 <a href="https://github.com/Twistov123" target="_blank">GitHub</a>
             </div>
             <p class="copyright">&copy; 2026 Alec Christov. All rights reserved.</p>
-            <p style="margin-top: 0.5rem; font-size: 0.85rem;">Electrical Design Engineer | Melbourne, Australia</p>
+            <p>Electrical Design Engineer | Melbourne, Australia</p>
         </div>
     </footer>
 
@@ -1190,9 +619,9 @@
                 <p class="subtitle">Build Project (Not Original Design)</p>
             </div>
             <div class="modal-body">
-                <div class="nda-notice" style="background: #dbeafe; border-color: #3b82f6;">
-                    <h4 style="color: #1e40af;">&#9432; Attribution Notice</h4>
-                    <p style="color: #1e3a8a;">This project was built following an existing design from a YouTube tutorial. I did not design this power supply myself; I assembled it following the instructions and sourced the components. Credit for the original design goes to the tutorial creator.</p>
+                <div class="nda-notice">
+                    <h4>&#9432; Attribution Notice</h4>
+                    <p>This project was built following an existing design from a YouTube tutorial. I did not design this power supply myself; I assembled it following the instructions and sourced the components. Credit for the original design goes to the tutorial creator.</p>
                 </div>
 
                 <h3>Project Overview</h3>
@@ -1248,9 +677,9 @@
                 <p class="subtitle">Renewable Energy Exploration</p>
             </div>
             <div class="modal-body">
-                <div class="nda-notice" style="background: #fee2e2; border-color: #ef4444;">
-                    <h4 style="color: #991b1b;">&#9888; Project Discontinued</h4>
-                    <p style="color: #7f1d1d;">This project was discontinued after prototyping revealed fundamental feasibility issues. While unsuccessful, it provided valuable lessons in renewable energy system design and the importance of early-stage feasibility analysis.</p>
+                <div class="nda-notice notice-stopped">
+                    <h4>&#9888; Project Discontinued</h4>
+                    <p>This project was discontinued after prototyping revealed fundamental feasibility issues. While unsuccessful, it provided valuable lessons in renewable energy system design and the importance of early-stage feasibility analysis.</p>
                 </div>
 
                 <h3>Project Concept</h3>
@@ -1485,6 +914,18 @@
             document.getElementById('modal-' + projectId).classList.remove('active');
             document.body.style.overflow = 'auto';
         }
+
+        // Open a project card from the keyboard
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.tabIndex = 0;
+            card.setAttribute('role', 'button');
+            card.addEventListener('keydown', e => {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                e.preventDefault();
+                card.click();
+                document.querySelector('.modal-overlay.active .modal-close').focus();
+            });
+        });
 
         // Close modal when clicking outside
         document.querySelectorAll('.modal-overlay').forEach(overlay => {

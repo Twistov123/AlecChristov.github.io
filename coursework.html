@@ -4,314 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coursework | Alec Christov</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f9f9f9;
-        }
-
-        a { color: #2563eb; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-
-        nav {
-            background: #1a1a2e;
-            padding: 1rem 2rem;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-        }
-
-        nav ul {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        nav a { color: #fff; font-weight: 500; }
-
-        .page-hero {
-            background:
-                linear-gradient(rgba(8, 40, 18, 0.45), rgba(8, 40, 18, 0.45)),
-                url("Photos/Website backdrop.webp") center center / cover no-repeat;
-            color: #fff;
-            padding: 7rem 2rem 4rem;
-            text-align: center;
-        }
-
-        .page-hero h1 { font-size: 2.8rem; text-shadow: 0 3px 12px rgba(0,0,0,0.55); }
-
-        .page-hero p {
-            font-size: 1.1rem;
-            color: #e2e8f0;
-            margin-top: 0.5rem;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
-        }
-
-        .back-bar {
-            background: #22832b;
-            padding: 0.75rem 2rem;
-            text-align: center;
-        }
-
-        .back-bar a { color: #fff; font-weight: 500; font-size: 0.95rem; }
-        .back-bar a:hover { text-decoration: underline; }
-
-        .page-content {
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 3rem 2rem 4rem;
-            display: grid;
-            grid-template-columns: 270px 1fr;
-            gap: 2.5rem;
-            align-items: start;
-        }
-
-        /* ---- Table of Contents ---- */
-        .toc {
-            background: #fff;
-            border-radius: 10px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-            padding: 1.25rem 1rem;
-            position: sticky;
-            top: 5rem;
-            max-height: calc(100vh - 6rem);
-            overflow-y: auto;
-            overflow-x: hidden;
-        }
-
-        .toc > h3 {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.07em;
-            color: #94a3b8;
-            margin-bottom: 1rem;
-        }
-
-        .toc-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-        }
-
-        .toc-category { }
-
-        .toc-cat-title {
-            display: block;
-            font-weight: 600;
-            font-size: 0.85rem;
-            color: #1a1a2e;
-            margin-bottom: 0.4rem;
-            padding-bottom: 0.3rem;
-            border-bottom: 2px solid #2563eb;
-        }
-
-        .toc ul, .toc li { display: block; }
-        .toc-category ul { list-style: none; margin: 0; padding: 0; }
-
-        .toc-category li { margin-bottom: 0.25rem; }
-
-        .toc-category a {
-            font-size: 0.75rem;
-            color: #475569;
-            display: block;
-            padding: 0.15rem 0;
-            transition: color 0.15s;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .toc-category a:hover { color: #2563eb; text-decoration: none; }
-
-        .toc-category a.toc-active {
-            color: #2563eb;
-            font-weight: 600;
-            text-decoration: underline;
-            text-underline-offset: 2px;
-        }
-
-        /* ---- Category headings ---- */
-        .category-heading {
-            font-size: 1.75rem;
-            color: #1a1a2e;
-            border-bottom: 3px solid #2563eb;
-            display: inline-block;
-            padding-bottom: 0.4rem;
-            margin: 3rem 0 2rem;
-        }
-
-        /* ---- Course card ---- */
-        .course-card {
-            background: #fff;
-            border-radius: 10px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-            margin-bottom: 2.5rem;
-            overflow: hidden;
-            scroll-margin-top: 5rem;
-        }
-
-        .course-card-header {
-            background: #1a1a2e;
-            color: #fff;
-            padding: 1.25rem 1.75rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .course-card-header h3 { font-size: 1.3rem; margin: 0; }
-
-        .course-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.3rem; }
-
-        .course-tag {
-            background: rgba(255,255,255,0.15);
-            color: #e2e8f0;
-            font-size: 0.8rem;
-            padding: 0.2rem 0.6rem;
-            border-radius: 12px;
-        }
-
-        .course-body { padding: 1.75rem; }
-
-        .course-overview {
-            font-size: 1.05rem;
-            color: #444;
-            margin-bottom: 1.5rem;
-            border-left: 3px solid #2563eb;
-            padding-left: 1rem;
-        }
-
-        .course-columns {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .course-columns.full-width { grid-template-columns: 1fr; }
-
-        .course-text h4 {
-            color: #1a1a2e;
-            margin: 1.25rem 0 0.5rem;
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-
-        .course-text h4:first-child { margin-top: 0; }
-        .course-text ul { margin-left: 1.25rem; margin-bottom: 0.5rem; }
-        .course-text li { color: #555; margin-bottom: 0.3rem; font-size: 0.95rem; }
-        .course-text p { color: #555; font-size: 0.95rem; margin-bottom: 0.75rem; }
-
-        .lab-list { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem; }
-
-        .lab-item {
-            background: #f8fafc;
-            border-left: 3px solid #2563eb;
-            padding: 0.65rem 1rem;
-            border-radius: 0 6px 6px 0;
-        }
-
-        .lab-item strong { color: #1a1a2e; display: block; margin-bottom: 0.2rem; font-size: 0.9rem; }
-        .lab-item span { color: #555; font-size: 0.88rem; }
-
-        .tool-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
-
-        .tool-tag {
-            background: #1a1a2e;
-            color: #fff;
-            font-size: 0.8rem;
-            padding: 0.2rem 0.7rem;
-            border-radius: 14px;
-        }
-
-        .course-gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-        }
-
-        .gallery-figure img {
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            object-fit: contain;
-            background: #e2e8f0;
-            border-radius: 6px;
-            display: block;
-        }
-
-        .gallery-figure figcaption {
-            color: #64748b;
-            font-size: 0.8rem;
-            margin-top: 0.3rem;
-            line-height: 1.4;
-        }
-
-        .img-placeholder {
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            background: #e2e8f0;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #94a3b8;
-            font-size: 0.8rem;
-            text-align: center;
-            padding: 0.5rem;
-            border: 2px dashed #cbd5e1;
-        }
-
-        footer {
-            background: #1a1a2e;
-            color: #a0aec0;
-            text-align: center;
-            padding: 2rem;
-        }
-
-        footer .footer-content { max-width: 1100px; margin: 0 auto; }
-
-        footer .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        footer a { color: #cbd5e0; }
-        footer .copyright { font-size: 0.9rem; }
-
-        @media (max-width: 900px) {
-            .page-content {
-                grid-template-columns: 1fr;
-            }
-            .toc {
-                position: static;
-                max-height: none;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .page-hero h1 { font-size: 1.9rem; }
-            .course-columns { grid-template-columns: 1fr; }
-            nav ul { gap: 1rem; font-size: 0.9rem; }
-            .course-card-header { flex-direction: column; }
-        }
-
-        @media (max-width: 480px) { }
-    </style>
+    <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body>
+<body class="light">
 
-    <nav>
+    <nav class="site-nav dark" aria-label="Main">
         <ul>
             <li><a href="index.html#projects">Projects</a></li>
             <li><a href="index.html#about">About</a></li>
@@ -320,12 +17,12 @@
         </ul>
     </nav>
 
-    <header class="page-hero">
+    <header class="page-hero dark">
         <h1>Academic Coursework</h1>
         <p>RMIT University &mdash; Bachelor of Engineering (Electrical &amp; Electronic)(Honours)</p>
     </header>
 
-    <div class="back-bar">
+    <div class="back-bar dark">
         <a href="index.html">&larr; Back to Portfolio</a>
     </div>
 
@@ -1577,7 +1274,7 @@
 
     </div><!-- end page-content -->
 
-    <footer>
+    <footer class="site-footer dark">
         <div class="footer-content">
             <div class="footer-links">
                 <a href="index.html#projects">Projects</a>
@@ -1587,7 +1284,7 @@
                 <a href="https://github.com/Twistov123" target="_blank">GitHub</a>
             </div>
             <p class="copyright">&copy; 2026 Alec Christov. All rights reserved.</p>
-            <p style="margin-top: 0.5rem; font-size: 0.85rem;">Electrical Design Engineer | Melbourne, Australia</p>
+            <p>Electrical Design Engineer | Melbourne, Australia</p>
         </div>
     </footer>
 
