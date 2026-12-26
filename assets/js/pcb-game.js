@@ -26,9 +26,9 @@
     const SOLUTION = [
         [['V', TOP, [[2, 4], [7, 4], [8, 5]]]],
         [['GND', TOP, [[2, 9], [6, 9], [8, 7]]]],
-        [['GND', TOP, [[2, 9], [4, 11], [18, 11], [19, 10]]]],
+        [['GND', TOP, [[2, 9], [2, 10], [3, 11], [18, 11], [19, 10]]]],
         [['R', TOP, [[12, 4], [15, 4], [17, 6], [19, 6]]]],
-        [['G', TOP, [[12, 6], [13, 6], [14, 7]]], ['G', BOTTOM, [[14, 7], [14, 6], [17, 3]]], ['G', TOP, [[17, 3], [18, 3], [19, 4]]]],
+        [['G', TOP, [[12, 6], [13, 6], [14, 7]]], ['G', BOTTOM, [[14, 7], [17, 4], [17, 3]]], ['G', TOP, [[17, 3], [18, 3], [19, 4]]]],
         [['B', TOP, [[12, 8], [19, 8]]]]
     ];
 
@@ -102,6 +102,34 @@
         }, 0);
     }
 
+    /* ---- Joints: where traces meet a pad, a via or each other ---- */
+    let drops = [];      // teardrops: { at: 'x,y', after: number of traces when added }
+
+    // Every direction a trace leaves each grid point in, by layer.
+    function joints(list = traces) {
+        const map = new Map();
+        for (const trace of list) {
+            const path = points(trace.corners);
+            path.forEach(([x, y], i) => {
+                for (const next of [path[i - 1], path[i + 1]]) {
+                    if (!next) continue;
+                    const k = key(x, y), leg = { layer: trace.layer, dx: next[0] - x, dy: next[1] - y };
+                    if (!map.has(k)) map.set(k, []);
+                    if (!map.get(k).some(l => l.layer === leg.layer && l.dx === leg.dx && l.dy === leg.dy)) map.get(k).push(leg);
+                }
+            });
+        }
+        return map;
+    }
+    const acute = (a, b) => a.dx * b.dx + a.dy * b.dy > 0;
+
+    // Pairs of traces meeting at less than 90 degrees. Layers only meet at a via.
+    const acutePairs = (k, legs) => legs.flatMap((a, i) => legs.slice(i + 1)
+        .filter(b => acute(a, b) && (a.layer === b.layer || at(...k.split(',').map(Number))?.via)).map(b => [a, b]));
+
+    const sharpJoints = (list = traces) => [...joints(list)]
+        .filter(([k, legs]) => !drops.some(d => d.at === k) && acutePairs(k, legs).length).map(([k]) => k);
+
     /* ---- Page parts ---- */
     section.querySelector('.pcb-body').innerHTML = `
         <div class="pcb-board"><svg tabindex="0" role="application" aria-label="Circuit board. Arrow keys move, Enter starts, bends or finishes a trace.">
@@ -120,12 +148,13 @@
                 <div class="pcb-row" role="group" aria-label="Edit">
                     <button type="button" data-do="undo">Undo</button>
                     <button type="button" data-do="delete">Delete trace</button>
+                    <button type="button" data-do="teardrop">Teardrop</button>
                     <button type="button" data-do="show">Show me</button>
                 </div>
             </div>
             <div class="pcb-row"><button type="button" data-do="reset">Reset</button></div>
             <p class="pcb-message" aria-live="polite"></p>
-            <p class="pcb-keys">Keyboard: arrows and Enter draw, Space flips the bend, 1 and 2 pick the layer, Backspace undoes, Escape cancels.</p>
+            <p class="pcb-keys">Keyboard: arrows and Enter draw, Space flips the bend, 1 and 2 pick the layer, T adds teardrops, Backspace undoes, Escape cancels.</p>
         </div>`;
     section.hidden = false;
 
@@ -135,6 +164,8 @@
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     let layer = TOP, angle = 45, flipped = false;
+    let chosen = false;     // the player flipped this bend, so leave it alone
+    let dropping = false;   // the teardrop tool is on
     let active = null;      // { net, layer, corners, auto }
     let aim = null;         // grid point the preview reaches for
     let selected = null, finished = false, showing = 0, portrait = null;
@@ -170,21 +201,51 @@
         tipHit = $('.pcb-hits').lastElementChild;
     }
 
+    // Pads reach back to the edge of their part.
+    function pad(t, x, y) {
+        const back = t.dir < 0 ? 12 : 6;
+        return portrait ? `<rect class="pcb-pad" x="${x - 6}" y="${y - back}" width="12" height="18" rx="1.5"/>`
+            : `<rect class="pcb-pad" x="${x - back}" y="${y - 6}" width="18" height="12" rx="1.5"/>`;
+    }
+
+    // Copper that widens each trace into its pad or via, and fills any acute corner.
+    function teardrop(k, legs, on) {
+        const spot = k.split(',').map(Number), [x, y] = place(...spot);
+        const unit = leg => {
+            const [a, b] = portrait ? [leg.dy, leg.dx] : [leg.dx, leg.dy], n = Math.hypot(a, b);
+            return [a / n, b / n];
+        };
+        const here = legs.filter(l => l.layer === on);
+        const tapers = at(...spot) ? here.map(leg => {
+            const [u, v] = unit(leg), far = [x + u * 19, y + v * 19], w = at(...spot).via ? 7 : 6;
+            return `M${x - v * w} ${y + u * w}L${far[0] - v * 2} ${far[1] + u * 2}L${far[0] + v * 2} ${far[1] - u * 2}L${x + v * w} ${y - u * w}Z`;
+        }) : [];
+        const wedges = acutePairs(k, here).map(pair => {
+            const [[a, b], [c, d]] = pair.map(unit);
+            return `M${x} ${y}L${x + a * 19} ${y + b * 19}L${x + c * 19} ${y + d * 19}Z`;
+        });
+        return [...tapers, ...wedges]; // separate shapes, so overlaps can't cut holes
+    }
+
     function drawTraces() {
-        const order = [BOTTOM, TOP].flatMap(l => traces.filter(t => t.layer === l));
-        $('.pcb-traces').innerHTML = order.map(t =>
-            `<path class="pcb-trace ${t.layer === TOP ? 'on-top' : 'on-bottom'}${!finished && t.layer !== layer ? ' faded' : ''}${t === selected ? ' selected' : ''}" d="${line(t.corners)}"/>`).join('');
-        const owners = occupancy().via;
+        const kind = l => `${l === TOP ? 'on-top' : 'on-bottom'}${!finished && l !== layer ? ' faded' : ''}`;
+        const all = joints(), sharp = sharpJoints();
+        $('.pcb-traces').innerHTML = [BOTTOM, TOP].map(l =>
+            traces.filter(t => t.layer === l).map(t => `<path class="pcb-trace ${kind(l)}${t === selected ? ' selected' : ''}" d="${line(t.corners)}"/>`).join('') +
+            drops.map(d => `<g class="pcb-drop ${kind(l)}">${teardrop(d.at, all.get(d.at) || [], l).map(shape => `<path d="${shape}"/>`).join('')}</g>`).join('')).join('');
         $('.pcb-terminals').innerHTML = TERMINALS.map(t => {
             const [x, y] = place(t.x, t.y);
             const match = active && !t.via && t.net === active.net;
             return (match ? `<circle class="pcb-match" cx="${x}" cy="${y}" r="11"/>` : '') +
-                (t.via ? `<circle class="pcb-via${owners.has(key(t.x, t.y)) ? ' used' : ''}" cx="${x}" cy="${y}" r="5.5"/>` : `<rect class="pcb-pad" x="${x - 6}" y="${y - 6}" width="12" height="12" rx="2"/>`);
+                (t.via ? `<circle class="pcb-via" cx="${x}" cy="${y}" r="5.5"/>` : pad(t, x, y));
+        }).join('') + sharp.map(k => {
+            const [x, y] = place(...k.split(',').map(Number));
+            return `<circle class="pcb-sharp" cx="${x}" cy="${y}" r="12"/>`;
         }).join('');
     }
 
     // One straight part and one 45-degree part (or two straight parts), in the chosen order.
-    function route([x0, y0], [x1, y1]) {
+    function route([x0, y0], [x1, y1], flipped) {
         const dx = x1 - x0, dy = y1 - y0, n = Math.min(Math.abs(dx), Math.abs(dy));
         if (angle === 90) return dx && dy ? [[x0, y0], flipped ? [x0, y1] : [x1, y0], [x1, y1]] : [[x0, y0], [x1, y1]];
         if (!n || Math.abs(dx) === Math.abs(dy)) return [[x0, y0], [x1, y1]];
@@ -194,9 +255,15 @@
 
     const tip = () => active.corners[active.corners.length - 1];
 
+    // Uses the other bend when this one would leave an acute angle, unless the player chose it.
     function attempt(target) {
-        const corners = route(tip(), target);
-        return { corners, why: problem(points(corners), active.net, active.layer) };
+        const options = [flipped, !flipped].map(flip => {
+            const corners = route(tip(), target, flip);
+            return { flip, corners, why: problem(points(corners), active.net, active.layer) };
+        });
+        if (chosen || options[1].why) return options[0];
+        const sharp = o => sharpJoints([...traces, { net: active.net, layer: active.layer, corners: [...active.corners, ...o.corners.slice(1)] }]).length;
+        return sharp(options[1]) < sharp(options[0]) ? options[1] : options[0];
     }
 
     function drawPreview() {
@@ -229,6 +296,8 @@
         act('angle').setAttribute('aria-label', `Corner style ${angle} degrees. Switch to ${angle === 45 ? 90 : 45} degrees.`);
         act('undo').disabled = !!showing || (!active && !traces.length);
         act('delete').disabled = !selected;
+        act('teardrop').disabled = !!showing || !traces.length;
+        act('teardrop').setAttribute('aria-pressed', String(dropping));
         act('show').textContent = showing ? 'Stop' : 'Show me';
         section.classList.toggle('is-finished', finished);
         drawTraces();
@@ -259,6 +328,7 @@
         const meets = occupancy().point[active.layer].get(key(...target));
         const before = joined();
         active.corners.push(...corners.slice(1));
+        chosen = false;
         if (!here && !meets) { aim = null; refresh(); return; }
 
         const net = active.net;
@@ -269,11 +339,44 @@
             layer = traces[traces.length - 1].layer === TOP ? BOTTOM : TOP;
             active = { net, layer, corners: [target], auto: true };
         }
-        const count = refresh();
-        if (count === 6) finish(true);
-        else if (here?.via) say(`${NETS[net]} reached a via. Now on the ${layer === TOP ? 'top' : 'bottom'} layer.`);
-        else say(count > before ? `${NETS[net]} connected. ${count} of 6.` : `${NETS[net]} trace added. ${count} of 6 connected.`);
+        const count = refresh(), sharp = sharpJoints().length;
+        if (settle()) return;
+        say((here?.via ? `${NETS[net]} reached a via. Now on the ${layer === TOP ? 'top' : 'bottom'} layer.`
+            : count > before ? `${NETS[net]} connected. ${count} of 6.` : `${NETS[net]} trace added. ${count} of 6 connected.`) +
+            (sharp ? ' The ringed joint has an acute angle. Fix it with Teardrop.' : ''));
     }
+
+    // Once everything is joined: finish, or ask for the acute angles to be fixed first.
+    function settle() {
+        if (joined() < 6) return false;
+        const sharp = sharpJoints().length;
+        if (!sharp) { finish(true); return true; }
+        active = aim = null;
+        dropping = true;
+        refresh();
+        say(`All connected. Click the ringed joint${sharp > 1 ? 's' : ''} to fix the acute angle${sharp > 1 ? 's' : ''}.`);
+        return true;
+    }
+
+    function toggleDropping() {
+        dropping = !dropping;
+        active = selected = aim = null;
+        say(dropping ? 'Click a joint to add or remove a teardrop. Click Teardrop again to go back to drawing.' : 'Back to drawing.');
+        refresh();
+    }
+
+    function dropAt(target) {
+        const k = key(...target), legs = joints().get(k);
+        if (!legs || !(at(...target) || acutePairs(k, legs).length)) { say('Click a pad or via with a trace on it, or a ringed joint.'); return; }
+        const had = drops.some(d => d.at === k);
+        drops = drops.filter(d => d.at !== k);
+        if (!had) drops.push({ at: k, after: traces.length });
+        refresh();
+        if (!settle()) say(had ? 'Teardrop removed.' : 'Teardrop added.');
+    }
+
+    // Forget teardrops whose traces have gone.
+    function prune() { const all = joints(); drops = drops.filter(d => all.has(d.at)); }
 
     function setLayer(next) {
         if (active && active.layer !== next) {
@@ -281,18 +384,21 @@
             active.layer = next;
         }
         layer = next;
+        dropping = false;
         selected = null;
         say(`${next === TOP ? 'Top' : 'Bottom'} layer.`);
         refresh();
     }
 
     function undo() {
-        if (active && active.corners.length > 1) active.corners.pop();
+        if (!active && drops.length && drops[drops.length - 1].after === traces.length) drops.pop();
+        else if (active && active.corners.length > 1) active.corners.pop();
         else if (active && !active.auto) active = null;
         else {
             active = null;
             const gone = traces.pop();
             if (gone) layer = gone.layer;
+            prune();
         }
         selected = null;
         aim = null;
@@ -301,8 +407,9 @@
     }
 
     function cancel() {
-        if (!active && !selected) return;
+        if (!active && !selected && !dropping) return;
         active = selected = aim = null;
+        dropping = false;
         say('Cancelled.');
         refresh();
     }
@@ -311,6 +418,7 @@
         if (!selected) return;
         const net = selected.net;
         traces = traces.filter(t => t !== selected);
+        prune();
         selected = null;
         say(`${NETS[net]} trace removed.`);
         refresh();
@@ -324,13 +432,14 @@
     }
 
     const store = {
-        save() { try { sessionStorage.setItem('pcb-game', JSON.stringify(traces)); } catch { /* private window */ } },
+        save() { try { sessionStorage.setItem('pcb-game', JSON.stringify({ traces, drops })); } catch { /* private window */ } },
         clear() { try { sessionStorage.removeItem('pcb-game'); } catch { /* private window */ } },
         load() { try { return JSON.parse(sessionStorage.getItem('pcb-game')); } catch { return null; } }
     };
 
     function finish(fresh) {
         active = selected = aim = null;
+        dropping = false;
         finished = true;
         stopShowing();
         if (fresh) store.save();
@@ -341,6 +450,8 @@
     function reset() {
         stopShowing();
         traces = [];
+        drops = [];
+        dropping = chosen = false;
         active = selected = aim = null;
         finished = false;
         layer = TOP;
@@ -358,6 +469,8 @@
         const add = () => {
             const group = SOLUTION[next++];
             group.forEach(([net, on, corners]) => { traces.push({ net, layer: on, corners }); layer = on; });
+            drops = VIAS.map(v => ({ at: key(v.x, v.y), after: traces.length }));
+            prune();
             say(`${NETS[group[0][0]]} connected. ${next} of 6.`);
             if (next === SOLUTION.length) { refresh(); finish(true); return; }
             showing = setTimeout(add, 1100);
@@ -408,6 +521,7 @@
         press = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false, started: false, hot };
         focusBoard();
         if (hot) { try { svg.setPointerCapture(event.pointerId); } catch { /* pointer already gone */ } }
+        if (dropping) return;
         if (!active && t) press.started = start(t);
         else if (active && event.pointerType === 'mouse') { aim = target; drawPreview(); }
         else if (!t) drawPreview();
@@ -432,7 +546,8 @@
         press = null;
         if (was.moved && !was.hot) return;
         const target = locate(event, was.moved && event.pointerType === 'touch' ? 44 : 0);
-        if (active) { if (was.moved || !was.started) go(target); }
+        if (dropping) dropAt(target);
+        else if (active) { if (was.moved || !was.started) go(target); }
         else if (!was.started && !at(...target)) pick(target);
         drawPreview();
     });
@@ -457,11 +572,12 @@
         } else if (event.key === 'Enter') {
             keyboard = true;
             const t = at(...cursor);
-            if (active) go(cursor); else if (t) start(t); else pick(cursor);
+            if (dropping) dropAt(cursor); else if (active) go(cursor); else if (t) start(t); else pick(cursor);
         } else if (event.key === ' ') flip();
         else if (event.key === 'Backspace') undo();
         else if (event.key === 'Delete') remove();
         else if (event.key === 'Escape') { if (showing) show(); else cancel(); }
+        else if (event.key === 't' || event.key === 'T') { if (traces.length) toggleDropping(); }
         else if (event.key === '1') setLayer(TOP);
         else if (event.key === '2') setLayer(BOTTOM);
         else return;
@@ -473,9 +589,13 @@
     svg.addEventListener('blur', () => { keyboard = false; drawPreview(); });
 
     /* ---- Buttons ---- */
-    function flip() { flipped = !flipped; drawPreview(); }
+    function flip() {
+        flipped = active && aim ? !attempt(aim).flip : !flipped;
+        chosen = true;
+        drawPreview();
+    }
     const actions = {
-        top: () => setLayer(TOP), bottom: () => setLayer(BOTTOM), flip, undo, delete: remove, show, reset,
+        top: () => setLayer(TOP), bottom: () => setLayer(BOTTOM), flip, undo, delete: remove, teardrop: toggleDropping, show, reset,
         angle() { angle = angle === 45 ? 90 : 45; refresh(); }
     };
     panel.addEventListener('click', event => {
@@ -502,7 +622,7 @@
     new IntersectionObserver(e => section.classList.toggle('is-away', !e[e.length - 1].isIntersecting)).observe(svg);
     layout();
     const saved = store.load();
-    if (Array.isArray(saved)) {
-        try { traces = saved; if (joined() === 6) finish(false); else reset(); } catch { reset(); }
+    if (saved) {
+        try { ({ traces, drops } = saved); if (joined() === 6 && !sharpJoints().length) finish(false); else reset(); } catch { reset(); }
     }
 })();
