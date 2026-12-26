@@ -84,17 +84,16 @@ p { max-width: 75ch; }
 }
 
 .hero {
-    padding: 8rem var(--gutter) 5rem;
-    min-height: 70vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    --nav: 54px;
+    min-height: max(70vh, 600px);
+    padding-top: var(--nav);
+    display: grid;
+    place-items: center;
 }
 
 .page-hero { padding: 6.5rem var(--gutter) 3rem; }
 
-.hero::before, .page-hero::before {
+.page-hero::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -103,8 +102,58 @@ p { max-width: 75ch; }
     filter: grayscale(1) brightness(0.42);
 }
 
-.hero h1 { font-size: 3.5rem; line-height: 1.15; margin-bottom: 0.5rem; }
+.hero h1 { font-size: 3.5rem; line-height: 1.15; }
 .hero .subtitle { font-size: 1.35rem; font-weight: 600; color: var(--accent); }
+
+.hero-content { display: grid; justify-items: center; }
+.hero-circuit { position: absolute; inset: var(--nav) 0 0; width: 100%; height: calc(100% - var(--nav)); z-index: -1; }
+.hero-circuit.tall { display: none; }
+.hero-circuit path { fill: none; stroke-linejoin: round; }
+.hero-circuit .traces path { stroke: var(--line); stroke-width: 6; }
+.hero-circuit .pulses path { stroke: var(--accent-fill); stroke-linecap: round; }
+.pulses .tail { stroke-width: 6; stroke-opacity: 0.35; }
+.pulses .body { stroke-width: 6; }
+.hero-circuit .pulses .spark { stroke: #ffe9da; stroke-width: 3; }
+
+/* --lit runs from 0 to 1 and is set by hero.js as light passes. */
+.hero-circuit .core { fill: var(--bg-deep); stroke: color-mix(in srgb, var(--accent-fill) calc(var(--lit, 0) * 100%), #8d8d8d); stroke-width: 3; filter: drop-shadow(0 0 14px rgba(255, 131, 43, var(--lit, 0))); }
+.hero-circuit .wires { stroke: #8d8d8d; stroke-width: 4; }
+.hero-circuit .part { filter: brightness(calc(1 + var(--lit, 0) * 0.7)) drop-shadow(0 0 8px rgba(255, 131, 43, var(--lit, 0))); }
+.hero-circuit .via { fill: var(--bg-deep); stroke: var(--text-2); stroke-width: 5; }
+.hero-circuit .chip { fill: var(--surface); stroke: #6f6f6f; stroke-width: 2; }
+.hero-circuit .pin { stroke: #a8a8a8; stroke-width: 8; }
+.hero-circuit .dot { fill: #8d8d8d; }
+.hero-circuit .lead { fill: #a8a8a8; }
+.hero-circuit .resistor { fill: #d96a1c; }
+.hero-circuit .band { stroke: var(--bg-deep); stroke-width: 4; }
+
+@keyframes all-lit { from { stroke: #ff832b; } }
+.all-lit .hero-circuit .traces path, .all-lit .hero-circuit .core { animation: all-lit 1s linear !important; }
+
+/* ---- Push button ---- */
+.tact { width: 64px; height: 64px; margin-top: 0.75rem; padding: 0; border: 0; border-radius: 9px; background: none; cursor: pointer; touch-action: manipulation; }
+.tact svg { display: block; }
+.tact-leg { stroke: #c6c6c6; stroke-width: 7; }
+.tact-body { fill: #a8a8a8; stroke: #6f6f6f; stroke-width: 1.5; }
+.tact-shine { stroke: #f4f4f4; stroke-width: 1.5; stroke-opacity: 0.7; }
+.tact-rivet { fill: #6f6f6f; }
+.tact-ring { fill: #525252; }
+.tact-plunger { fill: #161616; stroke: #393939; stroke-width: 2; transform-origin: 32px 32px; transition: transform 0.08s; }
+.tact:active .tact-plunger, .tact.down .tact-plunger { transform: scale(0.84); fill: #000000; }
+.tact:hover, .tact:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; box-shadow: 0 0 18px 4px rgba(255, 131, 43, 0.45); }
+
+@keyframes invite { 0%, 14%, 100% { outline-color: transparent; box-shadow: none; } 7% { outline-color: #ff832b; box-shadow: 0 0 18px 4px rgba(255, 131, 43, 0.45); } }
+@media (hover: none) {
+    .tact:hover:not(:focus-visible) { outline-color: transparent; box-shadow: none; }
+    .tact:not(.used) { outline: 2px solid transparent; outline-offset: 3px; animation: invite 6s ease-in-out 1s infinite; }
+}
+
+@media (min-width: 2200px) { .hero-content { transform: scale(1.35); } }
+@media (max-width: 700px) {
+    .hero { min-height: max(70vh, 520px); }
+    .hero-circuit.wide { display: none; }
+    .hero-circuit.tall { display: block; }
+}
 .page-hero h1 { font-size: 2.8rem; line-height: 1.2; }
 .page-hero p { font-size: 1.1rem; color: var(--text-2); margin: 0.5rem auto 0; }
 
