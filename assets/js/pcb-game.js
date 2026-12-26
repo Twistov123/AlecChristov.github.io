@@ -148,11 +148,10 @@
                 <div class="pcb-row" role="group" aria-label="Edit">
                     <button type="button" data-do="undo">Undo</button>
                     <button type="button" data-do="delete">Delete trace</button>
-                    <button type="button" data-do="teardrop">Teardrop</button>
                     <button type="button" data-do="show">Show me</button>
                 </div>
             </div>
-            <div class="pcb-row"><button type="button" data-do="reset">Reset</button></div>
+            <div class="pcb-row"><button type="button" data-do="teardrop">Teardrop</button><button type="button" data-do="reset">Reset</button></div>
             <p class="pcb-message" aria-live="polite"></p>
             <p class="pcb-keys">Keyboard: arrows and Enter draw, Space flips the bend, 1 and 2 pick the layer, T adds teardrops, Backspace undoes, Escape cancels.</p>
         </div>`;
@@ -229,7 +228,7 @@
 
     function drawTraces() {
         const kind = l => `${l === TOP ? 'on-top' : 'on-bottom'}${!finished && l !== layer ? ' faded' : ''}`;
-        const all = joints(), sharp = sharpJoints();
+        const all = joints(), sharp = dropping ? sharpJoints() : [];
         $('.pcb-traces').innerHTML = [BOTTOM, TOP].map(l =>
             traces.filter(t => t.layer === l).map(t => `<path class="pcb-trace ${kind(l)}${t === selected ? ' selected' : ''}" d="${line(t.corners)}"/>`).join('') +
             drops.map(d => `<g class="pcb-drop ${kind(l)}">${teardrop(d.at, all.get(d.at) || [], l).map(shape => `<path d="${shape}"/>`).join('')}</g>`).join('')).join('');
@@ -281,7 +280,7 @@
             tipHit.setAttribute('cy', y);
         }
         tipHit.style.display = active ? '' : 'none';
-        if (keyboard && !finished) { const [x, y] = place(...cursor); html += `<rect class="pcb-cursor" x="${x - 9}" y="${y - 9}" width="18" height="18" rx="3"/>`; }
+        if (keyboard && (!finished || dropping)) { const [x, y] = place(...cursor); html += `<rect class="pcb-cursor" x="${x - 9}" y="${y - 9}" width="18" height="18" rx="3"/>`; }
         $('.pcb-preview').innerHTML = html;
         section.classList.toggle('is-keys', keyboard);
     }
@@ -300,6 +299,7 @@
         act('teardrop').setAttribute('aria-pressed', String(dropping));
         act('show').textContent = showing ? 'Stop' : 'Show me';
         section.classList.toggle('is-finished', finished);
+        section.classList.toggle('is-dropping', dropping);
         drawTraces();
         drawPreview();
         return count;
@@ -336,32 +336,18 @@
         active = null;
         aim = null;
         if (here?.via) {
-            layer = traces[traces.length - 1].layer === TOP ? BOTTOM : TOP;
             active = { net, layer, corners: [target], auto: true };
         }
-        const count = refresh(), sharp = sharpJoints().length;
-        if (settle()) return;
-        say((here?.via ? `${NETS[net]} reached a via. Now on the ${layer === TOP ? 'top' : 'bottom'} layer.`
-            : count > before ? `${NETS[net]} connected. ${count} of 6.` : `${NETS[net]} trace added. ${count} of 6 connected.`) +
-            (sharp ? ' The ringed joint has an acute angle. Fix it with Teardrop.' : ''));
-    }
-
-    // Once everything is joined: finish, or ask for the acute angles to be fixed first.
-    function settle() {
-        if (joined() < 6) return false;
-        const sharp = sharpJoints().length;
-        if (!sharp) { finish(true); return true; }
-        active = aim = null;
-        dropping = true;
-        refresh();
-        say(`All connected. Click the ringed joint${sharp > 1 ? 's' : ''} to fix the acute angle${sharp > 1 ? 's' : ''}.`);
-        return true;
+        const count = refresh();
+        if (count === 6) finish(true);
+        else if (here?.via) say(`${NETS[net]} reached a via. Carry on, or pick Top or Bottom to change layer.`);
+        else say(count > before ? `${NETS[net]} connected. ${count} of 6.` : `${NETS[net]} trace added. ${count} of 6 connected.`);
     }
 
     function toggleDropping() {
         dropping = !dropping;
         active = selected = aim = null;
-        say(dropping ? 'Click a joint to add or remove a teardrop. Click Teardrop again to go back to drawing.' : 'Back to drawing.');
+        say(dropping ? 'Click a joint to add or remove a teardrop. Click Teardrop again when you\u2019re done.' : finished ? 'Board powered' : 'Back to drawing.');
         refresh();
     }
 
@@ -372,7 +358,8 @@
         drops = drops.filter(d => d.at !== k);
         if (!had) drops.push({ at: k, after: traces.length });
         refresh();
-        if (!settle()) say(had ? 'Teardrop removed.' : 'Teardrop added.');
+        if (finished) store.save();
+        say(had ? 'Teardrop removed.' : 'Teardrop added.');
     }
 
     // Forget teardrops whose traces have gone.
@@ -410,7 +397,7 @@
         if (!active && !selected && !dropping) return;
         active = selected = aim = null;
         dropping = false;
-        say('Cancelled.');
+        say(finished ? 'Board powered' : 'Cancelled.');
         refresh();
     }
 
@@ -506,7 +493,7 @@
     }
 
     // Whether a touch here should draw instead of scrolling the page.
-    const isHot = event => !finished && !showing && (!!at(...locate(event, 0)) || nearTip(event));
+    const isHot = event => (!finished || dropping) && !showing && (!!at(...locate(event, 0)) || nearTip(event));
 
     svg.addEventListener('touchstart', event => {
         const t = event.changedTouches[0];
@@ -514,7 +501,7 @@
     }, { passive: false });
 
     svg.addEventListener('pointerdown', event => {
-        if (finished || showing || event.button || press) return;
+        if ((finished && !dropping) || showing || event.button || press) return;
         keyboard = false;
         const target = locate(event, 0), t = at(...target);
         const hot = event.pointerType === 'mouse' || isHot(event);
@@ -528,7 +515,7 @@
     });
 
     svg.addEventListener('pointermove', event => {
-        if (finished || showing) return;
+        if ((finished && !dropping) || showing) return;
         if (press && press.id === event.pointerId) {
             if (Math.hypot(event.clientX - press.x, event.clientY - press.y) > 8) press.moved = true;
             if (!press.hot || !press.moved) return;
@@ -557,7 +544,9 @@
 
     /* ---- Keyboard ---- */
     svg.addEventListener('keydown', event => {
-        if (event.metaKey || event.ctrlKey || event.altKey || finished) return;
+        if (event.metaKey || event.ctrlKey || event.altKey) return;
+        // A powered board only takes teardrops.
+        if (finished && !(dropping ? /^(t|Enter|Escape|Arrow\w+)$/i : /^t$/i).test(event.key)) return;
         const arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
         const move = arrows[event.key];
         if (showing && event.key !== 'Escape') return;
@@ -604,7 +593,7 @@
         const kept = aim;
         actions[name]();
         // After a mouse click, hand the keys back to the board so Space flips the bend.
-        if (event.detail && !finished) focusBoard();
+        if (event.detail && (!finished || dropping)) focusBoard();
         if (active && kept && (name === 'flip' || name === 'angle')) { aim = kept; drawPreview(); }
     });
 
@@ -623,6 +612,6 @@
     layout();
     const saved = store.load();
     if (saved) {
-        try { ({ traces, drops } = saved); if (joined() === 6 && !sharpJoints().length) finish(false); else reset(); } catch { reset(); }
+        try { ({ traces, drops } = saved); if (joined() === 6) finish(false); else reset(); } catch { reset(); }
     }
 })();
