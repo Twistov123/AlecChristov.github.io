@@ -231,6 +231,69 @@ p { max-width: 75ch; }
 .resume-box p { font-size: 0.88rem; color: var(--text-2); margin-bottom: 1.1rem; }
 .resume-buttons { display: flex; flex-direction: column; gap: 0.65rem; }
 
+/* ---- PCB wiring game (pcb-game.js) ---- */
+.pcb-game { padding-block: 1.5rem; }
+.pcb-game > h2 { margin-bottom: 1rem; }
+.pcb-body { display: grid; grid-template-columns: minmax(0, 560px) minmax(260px, 1fr); gap: 2rem; align-items: center; }
+.pcb-board svg { display: block; width: 100%; height: auto; background: var(--bg-deep); border: 1px solid var(--line); border-radius: var(--radius); cursor: crosshair; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.pcb-game:not(.is-keys) .pcb-board svg:focus { outline: none; }
+.pcb-board .pcb-hot { fill: transparent; touch-action: none; }
+
+.pcb-grid { stroke: var(--line); stroke-width: 2; stroke-linecap: round; }
+.pcb-part { fill: var(--surface); stroke: #8d8d8d; }
+.pcb-name { fill: var(--text-2); font-size: 9.5px; }
+.pcb-label { fill: var(--text); font-size: 10px; font-weight: 600; }
+.pcb-static text { pointer-events: none; }
+.pcb-pad { fill: #c6c6c6; }
+.pcb-via { fill: var(--bg-deep); stroke: #c6c6c6; stroke-width: 3.5; }
+.pcb-via.used { fill: var(--accent-fill); }
+.pcb-match { fill: none; stroke: var(--accent-fill); stroke-width: 2; }
+.pcb-trace { fill: none; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.pcb-trace.on-top { stroke: var(--accent-fill); }
+.pcb-trace.on-bottom { stroke: var(--text); stroke-dasharray: 6 8; stroke-width: 4; }
+.pcb-trace.faded { opacity: 0.35; }
+.pcb-trace.pending { opacity: 0.75; }
+.pcb-trace.selected { filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 0 3px #ffffff); }
+.pcb-trace.bad { stroke: #fa4d56; opacity: 1; }
+.pcb-aim { fill: var(--text); }
+.pcb-aim.bad { fill: #fa4d56; }
+.pcb-tip { fill: var(--text); }
+.pcb-cursor { fill: none; stroke: var(--text); stroke-width: 1.5; }
+
+.pcb-lens { fill: #6f6f6f; stroke: #c6c6c6; stroke-width: 1.5; }
+.pcb-halo { opacity: 0; pointer-events: none; }
+.pcb-led { color: #ff832b; }
+@keyframes pcb-rainbow {
+    0%, 100% { color: #d9574f; } 16.7% { color: #c9b645; } 33.3% { color: #4fb85a; }
+    50% { color: #45b5b5; } 66.7% { color: #5a76dd; } 83.3% { color: #bd5cc4; }
+}
+.is-finished .pcb-led { animation: pcb-rainbow 30s linear infinite; }
+.is-finished .pcb-lens { fill: currentColor; transition: fill 1s; }
+.is-finished .pcb-halo { opacity: 0.8; transition: opacity 1s; }
+.is-finished.is-away .pcb-led { animation-play-state: paused; }
+.is-finished .pcb-board svg { cursor: default; }
+.is-finished .pcb-hits { display: none; }
+
+.pcb-panel { display: grid; gap: 0.75rem; }
+.pcb-goal { font-size: 1.05rem; }
+.pcb-count { color: var(--accent); white-space: nowrap; }
+.pcb-controls { display: grid; gap: 0.6rem; }
+.pcb-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pcb-panel button { min-height: 36px; padding: 0.3rem 0.8rem; border: 1px solid #8d8d8d; border-radius: var(--radius); background: var(--surface); color: var(--text); font: inherit; font-size: 0.88rem; cursor: pointer; }
+.pcb-panel button:hover:not(:disabled) { border-color: var(--accent); }
+.pcb-panel button:disabled { opacity: 0.45; cursor: default; }
+.pcb-panel button[aria-pressed="true"] { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); font-weight: 600; }
+.pcb-panel i { display: inline-block; width: 18px; margin-right: 0.5rem; vertical-align: middle; border-top: 4px solid var(--accent-fill); }
+.pcb-panel i.swatch-bottom { border-top: 3px dashed var(--text); }
+.pcb-panel [aria-pressed="true"] i { border-color: var(--on-accent); }
+.pcb-message { min-height: 1.6em; font-weight: 600; }
+.pcb-keys { font-size: 0.82rem; color: var(--text-2); }
+.is-finished .pcb-goal, .is-finished .pcb-controls, .is-finished .pcb-keys { display: none; }
+.is-finished .pcb-message { order: -1; font-size: 1.15rem; }
+
+@media (max-width: 900px) { .pcb-body { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }
+@media (hover: none) { .pcb-keys { display: none; } .pcb-panel button { min-height: 44px; } }
+
 /* ---- Education ---- */
 .education {
     background: var(--surface);
