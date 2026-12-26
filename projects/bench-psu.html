@@ -7,8 +7,9 @@
     <meta name="description" content="Built a variable lab bench power supply following an existing design. Features 0-30V output at up to 5A with digital voltage/current display and control.">
     <link rel="stylesheet" href="../assets/css/site.css">
     <script defer src="../assets/js/lightbox.js"></script>
+    <script defer src="../assets/js/sidebar.js"></script>
 </head>
-<body>
+<body class="with-index">
     <nav class="site-nav dark" aria-label="Main">
         <ul>
             <li><a href="../index.html#projects">Projects</a></li>
@@ -32,7 +33,27 @@
         </div>
     </header>
 
-    <main class="project-width project-body">
+    <div class="page-content">
+        <nav class="toc" aria-label="All projects">
+            <h3>Projects</h3>
+            <div class="toc-grid">
+                <div class="toc-category">
+                    <ul>
+                        <li><a href="nda-project.html">NDA Consumer Electronics Project</a></li>
+                        <li><a href="capstone.html">Solar-PV Inverter with Battery Integration</a></li>
+                        <li><a href="tesla-coil.html">Dual-Resonance Tesla Coil</a></li>
+                        <li><a href="electric-bike.html">Electric Bike</a></li>
+                        <li><a href="metal-transformer.html">Metal Melting Transformer</a></li>
+                        <li><a href="pv-system.html">Three-Port Standalone PV System</a></li>
+                        <li><a href="lithium-charging.html">Lithium Ion Charging Circuits</a></li>
+                        <li><a href="bench-psu.html" class="toc-active" aria-current="page">DIY 30V 5A Lab Bench Power Supply</a></li>
+                        <li><a href="wind-turbine.html">DIY Wind Turbine</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+    <main class="project-body">
         <div class="nda-notice">
             <h3>&#9432; Attribution Notice</h3>
             <p>This project was built following an existing design from a YouTube tutorial. I did not design this power supply myself; I assembled it following the instructions and sourced the components. Credit for the original design goes to the tutorial creator.</p>
@@ -129,6 +150,7 @@
             </div>
         </section>
     </main>
+    </div>
 
     <footer class="site-footer dark">
         <div class="footer-content">

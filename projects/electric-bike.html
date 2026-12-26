@@ -7,8 +7,9 @@
     <meta name="description" content="Designed and built a complete electric bike featuring a custom-built lithium battery pack. This project sparked my passion for electrical engineering and hands-on design work.">
     <link rel="stylesheet" href="../assets/css/site.css">
     <script defer src="../assets/js/lightbox.js"></script>
+    <script defer src="../assets/js/sidebar.js"></script>
 </head>
-<body>
+<body class="with-index">
     <nav class="site-nav dark" aria-label="Main">
         <ul>
             <li><a href="../index.html#projects">Projects</a></li>
@@ -32,7 +33,27 @@
         </div>
     </header>
 
-    <main class="project-width project-body">
+    <div class="page-content">
+        <nav class="toc" aria-label="All projects">
+            <h3>Projects</h3>
+            <div class="toc-grid">
+                <div class="toc-category">
+                    <ul>
+                        <li><a href="nda-project.html">NDA Consumer Electronics Project</a></li>
+                        <li><a href="capstone.html">Solar-PV Inverter with Battery Integration</a></li>
+                        <li><a href="tesla-coil.html">Dual-Resonance Tesla Coil</a></li>
+                        <li><a href="electric-bike.html" class="toc-active" aria-current="page">Electric Bike</a></li>
+                        <li><a href="metal-transformer.html">Metal Melting Transformer</a></li>
+                        <li><a href="pv-system.html">Three-Port Standalone PV System</a></li>
+                        <li><a href="lithium-charging.html">Lithium Ion Charging Circuits</a></li>
+                        <li><a href="bench-psu.html">DIY 30V 5A Lab Bench Power Supply</a></li>
+                        <li><a href="wind-turbine.html">DIY Wind Turbine</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+    <main class="project-body">
         <div class="project-intro">
             <section>
                 <h2>Project Overview</h2>
@@ -126,6 +147,7 @@
             </div>
         </section>
     </main>
+    </div>
 
     <footer class="site-footer dark">
         <div class="footer-content">

@@ -37,8 +37,8 @@
 }
 
 @media (max-width: 600px) { :root { --gutter: 16px; } }
-/* Wide landing pages leave room at each side for the circuits. */
-@media (min-width: 1360px) { .landing { --gutter: clamp(110px, 9vw, 180px); } }
+/* Wide landing pages leave room at each side for the scroll trace and circuits. */
+@media (min-width: 1360px) { .landing { --gutter: clamp(150px, 10.5vw, 190px); } }
 
 /* ---- Base ---- */
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -299,10 +299,10 @@ p { max-width: 75ch; }
 .side-set { pointer-events: none; transition: opacity 0.6s; user-select: none; -webkit-user-select: none; }
 .side-set.is-hidden { opacity: 0; }
 .side-set.in-gutter { position: absolute; z-index: 1; }
-.side-set.is-fixed { width: 300px; margin: 0 auto; }
+.side-set.is-fixed { margin: 0 auto; }
 .side-set svg { display: block; overflow: visible; }
-.side-symbol { fill: none; stroke: var(--text-2); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.side-sign { fill: var(--text-2); font-size: 14px; font-weight: 600; text-anchor: middle; }
+.side-symbol { fill: none; pointer-events: none; stroke: var(--text-2); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.side-sign { fill: var(--text-2); font-size: 14px; font-weight: 600; text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; pointer-events: none; }
 .side-wire { fill: none; stroke: var(--accent-fill); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .side-dot { fill: var(--bg); stroke: var(--accent-fill); stroke-width: 3; }
 .side-dot.is-joined { fill: var(--accent-fill); }
@@ -312,10 +312,38 @@ p { max-width: 75ch; }
 .side-glow { opacity: 0; transition: opacity 0.5s; }
 .is-lit .side-glow { opacity: 1; }
 .side-body { transition: fill 0.3s; }
-.is-lit .side-body { fill: currentColor; stroke: currentColor; }
+.is-lit .side-body { fill: currentColor; }
+.is-lit .is-led .side-body { stroke: currentColor; }
+.is-lamp path:last-child { transition: stroke 0.3s; }
+.is-lit .is-lamp path:last-child { stroke: var(--bg-deep); }
+.side-lever { stroke: var(--accent-fill); transform-origin: -12px 0; transform: rotate(-32deg); transition: transform 0.15s; }
+.is-closed .side-lever { transform: none; }
+.side-toggle { fill: transparent; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+@keyframes side-spin { to { transform: rotate(360deg); } }
+.is-lit .is-motor { stroke: currentColor; }
+.is-lit .side-rotor { animation: side-spin 1.2s linear infinite; }
+.is-reversed .side-rotor { animation-direction: reverse; }
 @keyframes side-shake { 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-3px); } }
 .side-set.is-wrong svg { animation: side-shake 0.3s; }
-@media print { .side-set { display: none; } }
+@media print { .side-set, .scroll-trace { display: none; } }
+
+/* ---- Scroll trace (scroll-trace.js) ---- */
+.scroll-trace { position: fixed; z-index: 4; left: 0; top: 54px; bottom: 0; width: 24px; padding: 28px 0; visibility: hidden; opacity: 0; transition: opacity 0.3s, visibility 0.3s; }
+.scroll-trace.is-shown { visibility: visible; opacity: 1; }
+.scroll-trace > div { position: relative; height: 100%; }
+.scroll-trace svg { display: block; width: 24px; height: 100%; overflow: visible; }
+.scroll-trace path { fill: none; stroke-width: 4; stroke-linejoin: round; }
+.trace-base { stroke: var(--line); }
+.trace-lit { stroke: var(--accent-fill); }
+.scroll-trace a { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; }
+.scroll-trace a::before { content: ""; position: absolute; inset: 5px; border: 4px solid #8d8d8d; border-radius: 50%; background: var(--bg-deep); }
+.scroll-trace a.is-lit::before { border-color: var(--accent-fill); }
+.scroll-trace a:hover::before, .scroll-trace a[aria-current]::before { inset: 3px; }
+.scroll-trace a:focus-visible { outline-offset: 0; border-radius: 50%; }
+.scroll-trace span { position: absolute; left: 28px; top: 50%; transform: translateY(-50%); padding: 0.2rem 0.6rem; border: 1px solid var(--line); border-radius: 4px; background: var(--bg-deep); color: var(--text); font-size: 0.85rem; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.15s; }
+.scroll-trace a:hover span, .scroll-trace a:focus-visible span { opacity: 1; }
+@media (min-width: 1360px) { .scroll-trace { left: max(6px, calc(50% - var(--content) / 2 - var(--gutter) + 6px)); } }
+@media (max-width: 899px), (hover: none) { .scroll-trace { display: none; } }
 
 /* ---- Education ---- */
 .education {
@@ -373,6 +401,21 @@ p { max-width: 75ch; }
 .card-open::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
 .card-open:focus-visible { outline: none; }
 .card-open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* PCB artwork and status LED (card-pcb.js). The faint copper keeps text above 4.5:1. */
+.project-card { isolation: isolate; }
+.card-pcb { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; border-radius: inherit; pointer-events: none; overflow: hidden; }
+.project-card:has(.card-pcb) h3 { padding-right: 0.75rem; }
+.card-copper { opacity: 0.24; }
+.card-copper path { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+.card-top { stroke: #fa4d56; }
+.card-bottom { stroke: #4589ff; }
+.card-vias { fill: var(--surface); stroke: #42be65; stroke-width: 2; }
+.card-led { fill: var(--bg-deep); stroke: currentColor; stroke-width: 1.5; transition: fill 0.2s; }
+.card-glow { fill: currentColor; opacity: 0; filter: blur(5px); transition: opacity 0.2s; }
+.project-card:hover .card-led, .project-card:focus-within .card-led { fill: currentColor; }
+.project-card:hover .card-glow, .project-card:focus-within .card-glow { opacity: 0.6; }
+@media (hover: none) { .card-led { fill: currentColor; } .card-glow { opacity: 0.6; } }
 
 /* ---- Enlarged images ---- */
 .zoom {
@@ -506,6 +549,14 @@ p { max-width: 75ch; }
 .project-hero .project-subtitle { color: var(--accent); font-size: 1.15rem; margin-bottom: 1.25rem; }
 
 .project-body { padding-block: 2.25rem 3rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+/* The index's rail sits left of the project, so the heading moves across to line up with it. */
+.with-index .page-content { max-width: calc(1080px + 88px + 2 * var(--gutter)); }
+.with-index .toc { margin-top: 2.25rem; }
+.with-index .toc-category a { white-space: normal; padding-block: 0.35rem; line-height: 1.35; }
+@media (min-width: 901px) and (hover: hover) {
+    .with-index .project-hero .project-width { max-width: calc(1080px + 88px + 2 * var(--gutter)); padding-left: calc(var(--gutter) + 88px); }
+}
+
 .project-body h2 { font-size: 1.35rem; line-height: 1.3; margin-bottom: 0.75rem; }
 .project-body h2::after { content: ""; display: block; width: 2rem; height: 2px; margin-top: 0.4rem; background: var(--accent-fill); }
 .project-body h3 { font-size: 1rem; margin-bottom: 0.25rem; }
@@ -619,6 +670,38 @@ p { max-width: 75ch; }
 .tool-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.5rem; }
 .course-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 1rem; }
 .gallery-figure img { aspect-ratio: 16 / 10; }
+
+/* ---- PWM demo (pwm-demo.js) ---- */
+.pwm { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 1.4fr) 80px; gap: 0.75rem 1.5rem; align-items: center; margin-bottom: 1.5rem; padding: 1.1rem 1.25rem; border-radius: var(--radius); background: var(--bg-deep); color: var(--text); }
+.pwm label { display: flex; justify-content: space-between; font-weight: 600; }
+.pwm output { color: var(--accent); }
+.pwm input { width: 100%; min-height: 32px; accent-color: var(--accent-fill); cursor: pointer; }
+.pwm p { font-size: 0.85rem; color: var(--text-2); }
+.pwm-wave { width: 100%; height: 110px; }
+.pwm-wave path { fill: none; vector-effect: non-scaling-stroke; }
+.pwm-grid { stroke: var(--line); stroke-width: 1; }
+.pwm-signal { stroke: #4589ff; stroke-width: 2.5; }
+.pwm-average { stroke: var(--accent-fill); stroke-width: 2; stroke-dasharray: 7 6; }
+.pwm-led { width: 80px; }
+.pwm .pwm-key { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.pwm-key span::before { content: ""; display: inline-block; width: 18px; margin-right: 0.5rem; vertical-align: middle; border-top: 3px solid #4589ff; }
+.pwm-key .pwm-key-average::before { border-top: 2px dashed var(--accent-fill); }
+@media (max-width: 700px) {
+    .pwm { grid-template-columns: minmax(0, 1fr) 80px; }
+    .pwm-control, .pwm .pwm-key { grid-column: 1 / -1; }
+}
+
+/* ---- Missing page (404.html) ---- */
+.lost main { min-height: 100vh; padding: 5rem var(--gutter) 2rem; display: grid; align-content: center; justify-items: center; gap: 1rem; text-align: center; }
+.scope { position: relative; width: min(560px, 100%); padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.scope svg { display: block; width: 100%; border-radius: 4px; background: #0b0b0b; }
+.scope path { fill: none; }
+.scope-grid { stroke: #393939; }
+.scope-axis { stroke: #6f6f6f; }
+.scope-ticks { stroke: #6f6f6f; stroke-width: 8; stroke-dasharray: 1 9; }
+.scope-trace { stroke: var(--accent-fill); stroke-width: 3; filter: drop-shadow(0 0 4px var(--accent-fill)); }
+.scope h1 { position: absolute; left: 0; right: 0; top: 22%; font-size: 1.8rem; }
+.scope-home { font-weight: 600; }
 
 /* ---- Coursework index: rail, floating panel and drawer (sidebar.js) ---- */
 .toc-head { display: flex; align-items: center; justify-content: space-between; height: 32px; margin-bottom: 0.6rem; }

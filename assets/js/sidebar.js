@@ -1,5 +1,6 @@
-/* Coursework index: tracks the course being read. On desktop it collapses to a slim rail unless
-   pinned; on small or touch screens it becomes a drawer. Without JavaScript it is a plain list. */
+/* Index beside the coursework (tracks the course being read) and project pages (marks the open project).
+   On desktop it collapses to a slim rail unless pinned; on small or touch screens it becomes a drawer.
+   Without JavaScript it is a plain list. */
 (function () {
     'use strict';
     const layout = document.querySelector('.page-content');
@@ -8,12 +9,22 @@
     const links = [...toc.querySelectorAll('.toc-category a')];
     const root = document.documentElement;
     const drawerQuery = window.matchMedia('(max-width: 900px), (hover: none)');
-    const INTRO_MS = 4000, OPEN_MS = 100, CLOSE_MS = 400, KEY = 'coursework-sidebar-pinned';
+    const INTRO_MS = 4000, OPEN_MS = 100, CLOSE_MS = 400, KEY = 'coursework-sidebar-pinned', SEEN = 'projects-index-seen';
 
     const store = {
         get() { try { return localStorage.getItem(KEY) === 'yes'; } catch { return false; } },
         set(on) { try { localStorage.setItem(KEY, on ? 'yes' : 'no'); } catch { /* private window */ } }
     };
+
+    // Project pages show the opening once a visit, not on every page.
+    function showIntro() {
+        if (cards.length) return true;
+        try {
+            const seen = sessionStorage.getItem(SEEN);
+            sessionStorage.setItem(SEEN, 'yes');
+            return !seen;
+        } catch { return false; }
+    }
 
     /* ---- Parts ---- */
     const head = document.createElement('div');
@@ -35,7 +46,7 @@
     const opener = document.createElement('button');
     opener.type = 'button';
     opener.className = 'toc-opener';
-    opener.innerHTML = '<strong>Contents</strong> <span></span>';
+    opener.innerHTML = `<strong>${toc.querySelector('h3').textContent}</strong> <span></span>`;
     toc.id = 'contents';
     opener.setAttribute('aria-controls', 'contents');
     const scrim = document.createElement('div');
@@ -46,6 +57,7 @@
     let current = null;
 
     function track() {
+        if (!cards.length) return;
         let index = 0;
         if (window.innerHeight + window.scrollY >= root.scrollHeight - 2) {
             index = cards.length - 1; // a short last card may never reach the 30% line
@@ -92,7 +104,7 @@
     function setMode(next) {
         if (mode === next) return;
         // The first line below the top bar is the one to hold still.
-        const line = window.scrollY > 0 && [...document.querySelectorAll('.main-content :is(h2, h3, h4, li, p, .lab-item, figure)')]
+        const line = window.scrollY > 0 && [...document.querySelectorAll(':is(.main-content, .project-body) :is(h2, h3, h4, li, p, .lab-item, figure)')]
             .find(item => item.getBoundingClientRect().top >= 60);
         const before = line ? line.getBoundingClientRect().top : 0;
         root.style.overflowAnchor = 'none';
@@ -195,12 +207,13 @@
         } else {
             setDrawer(false);
             toc.inert = false;
-            if (first && !pinned) { intro = true; setMode('open'); runIntro(); } else rest();
+            if (first && !pinned && showIntro()) { intro = true; setMode('open'); runIntro(); } else rest();
         }
     }
 
     showPin();
     track();
+    if (!cards.length) opener.lastElementChild.textContent = toc.querySelector('.toc-active').textContent;
     choose(true);
     drawerQuery.addEventListener('change', () => choose(false));
     window.addEventListener('scroll', queueTrack, { passive: true });
